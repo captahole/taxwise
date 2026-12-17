@@ -52,7 +52,7 @@ const TAX_RULES = [
   {
     city: "Boston", state: "MA", code: "BOS",
     categories: {
-      clothing: { rate: 0.0, note: "Clothing exempt from MA sales tax (items under $175)", threshold: 175, exempt_below: true, state: 0.0 },
+      clothing: { rate: 0.0625, note: 'MA clothing: first $175 exempt, remainder taxed at 6.25%', threshold: 175, exempt_below: true, partial_exempt: true, taxable_rate: 0.0625, state: 0.0625 },
       electronics: { rate: 0.0625, state: 0.0625 },
       cosmetics: { rate: 0.0625, state: 0.0625 },
       general: { rate: 0.0625, state: 0.0625 },
@@ -257,15 +257,22 @@ const TAX_RULES = [
 
 function calculateTax(cityData, category, price) {
   const rule = cityData.categories[category];
-  if (!rule) return { tax: 0, rate: 0, note: "Category not found" };
+  if (!rule) return { tax: 0, rate: 0, note: 'Category not found' };
 
   let effectiveRate = rule.rate;
   let note = rule.note || null;
 
-  // Handle threshold exemptions (e.g. NY clothing under $110, MA clothing under $175)
-  if (rule.exempt_below && rule.threshold && price < rule.threshold) {
-    effectiveRate = 0;
-    note = rule.note;
+  if (rule.exempt_below && rule.threshold) {
+    if (price <= rule.threshold) {
+      // Entire purchase is exempt
+      effectiveRate = 0;
+      note = rule.note;
+    } else if (rule.partial_exempt) {
+      // Only the amount over the threshold is taxed (e.g. MA clothing)
+      const taxableAmount = price - rule.threshold;
+      const tax = taxableAmount * rule.taxable_rate;
+      return { tax, rate: rule.taxable_rate, note: rule.note, source: cityData.source, verified: cityData.verified };
+    }
   }
 
   const tax = price * effectiveRate;
