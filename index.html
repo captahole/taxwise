@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>TaxWise &mdash; Buy it where it&apos;s cheaper</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f13;
+    --surface: #1a1a22;
+    --surface2: #22222e;
+    --border: #2e2e3e;
+    --accent: #6c63ff;
+    --accent2: #00d4aa;
+    --danger: #ff5f5f;
+    --text: #f0f0f5;
+    --muted: #888899;
+    --green: #00d4aa;
+    --yellow: #f5c842;
+    --radius: 14px;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    min-height: 100vh;
+    padding-bottom: 40px;
+  }
+
+  header { padding: 20px 20px 0; text-align: center; }
+  header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+  header p { color: var(--muted); font-size: 13px; margin-top: 4px; }
+
+  .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    margin-top: 16px;
+  }
+
+  .card-title {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 5px;
+    margin-top: 12px;
+  }
+
+  label:first-of-type { margin-top: 0; }
+
+  select, input[type="number"], input[type="text"] {
+    width: 100%;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 15px;
+    padding: 11px 14px;
+    appearance: none;
+    -webkit-appearance: none;
+    outline: none;
+    font-family: inherit;
+  }
+
+  select:focus, input:focus { border-color: var(--accent); }
+
+  .select-wrap { position: relative; }
+  .select-wrap::after {
+    content: '\25BE';
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    pointer-events: none;
+    font-size: 13px;
+  }
+
+  .price-wrap { position: relative; }
+  .price-wrap::before {
+    content: '$';
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--muted);
+    font-size: 15px;
+  }
+  .price-wrap input { padding-left: 26px; }
+
+  .row-flex { display: flex; gap: 8px; align-items: center; }
+  .row-flex .select-wrap { flex: 1; }
+
+  .trip-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
+  .trip-row .select-wrap { flex: 1; }
+
+  .add-city {
+    background: none;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    padding: 10px;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 4px;
+  }
+  .add-city:hover { border-color: var(--accent); color: var(--accent); }
+
+  .remove-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 4px 6px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .remove-btn:hover { color: var(--danger); }
+
+  .geo-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--text);
+    font-size: 18px;
+    padding: 10px 13px;
+    cursor: pointer;
+    flex-shrink: 0;
+    line-height: 1;
+  }
+  .geo-btn:hover { border-color: var(--accent); }
+  .geo-btn:disabled { opacity: 0.4; cursor: default; }
+
+  .hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
+
+  .cta {
+    background: var(--accent);
+    border: none;
+    border-radius: 12px;
+    color: #fff;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 20px;
+    letter-spacing: -0.2px;
+  }
+  .cta:active { opacity: 0.85; }
+
+  /* Results */
+  #results { display: none; }
+
+  .holiday-banner {
+    background: linear-gradient(135deg, #2a1f00, #1f1700);
+    border: 1px solid var(--yellow);
+    border-radius: 12px;
+    padding: 12px 14px;
+    margin-top: 12px;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+  .holiday-banner strong { color: var(--yellow); display: block; margin-bottom: 3px; font-size: 13px; }
+
+  .verdict {
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-top: 16px;
+    text-align: center;
+  }
+  .verdict.best { background: linear-gradient(135deg, #0d2e27, #0a2420); border: 1px solid var(--green); }
+  .verdict.neutral { background: var(--surface); border: 1px solid var(--border); }
+
+  .verdict-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--green);
+    margin-bottom: 6px;
+  }
+  .verdict.neutral .verdict-label { color: var(--yellow); }
+
+  .verdict-city { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+
+  .verdict-savings { font-size: 15px; color: var(--green); margin-top: 4px; font-weight: 500; }
+  .verdict.neutral .verdict-savings { color: var(--yellow); }
+
+  .city-row {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 10px;
+  }
+  .city-row.winner { border-color: var(--green); background: rgba(13,46,39,0.2); }
+
+  .home-row {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 10px;
+    opacity: 0.75;
+  }
+
+  .city-row-header { display: flex; justify-content: space-between; align-items: center; }
+  .city-name { font-size: 16px; font-weight: 600; }
+  .city-tax { font-size: 16px; font-weight: 600; }
+  .city-tax.zero { color: var(--green); }
+  .city-tax.low { color: var(--accent2); }
+
+  .city-detail { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
+
+  .badge {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding: 2px 7px;
+    border-radius: 20px;
+    margin-left: 6px;
+    vertical-align: middle;
+  }
+  .badge-best { background: var(--green); color: #000; }
+  .badge-home { background: var(--border); color: var(--muted); }
+  .badge-holiday { background: var(--yellow); color: #000; }
+
+  .source-link {
+    display: block;
+    font-size: 11px;
+    color: var(--accent);
+    margin-top: 6px;
+    text-decoration: none;
+    word-break: break-all;
+  }
+
+  .report-btn {
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+    width: 100%;
+    margin-top: 12px;
+  }
+  .report-btn:hover { border-color: var(--danger); color: var(--danger); }
+
+  .disclaimer {
+    font-size: 11px;
+    color: var(--muted);
+    text-align: center;
+    margin-top: 16px;
+    line-height: 1.6;
+    padding: 0 8px;
+  }
+  .disclaimer a { color: var(--accent); text-decoration: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>&#9992;&#65039; TaxWise</h1>
+    <p>Know where on your trip to buy it.</p>
+  </div>
+</header>
+
+<div class="container">
+
+  <div id="form-section">
+
+    <div class="card">
+      <div class="card-title">Your Home City</div>
+      <div class="select-wrap">
+        <select id="home-city">
+          <option value="">Select home city&hellip;</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">What Are You Buying?</div>
+      <label>Category</label>
+      <div class="select-wrap">
+        <select id="category">
+          <option value="clothing">&#128085; Clothing</option>
+          <option value="electronics">&#128187; Electronics</option>
+          <option value="cosmetics">&#128132; Cosmetics / Beauty</option>
+          <option value="general">&#128717; General Merchandise</option>
+          <option value="alcohol">&#127863; Alcohol</option>
+        </select>
+      </div>
+      <label>Approximate Price</label>
+      <div class="price-wrap">
+        <input type="number" id="price" placeholder="0.00" min="1" step="0.01" inputmode="decimal">
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Your Trip</div>
+
+      <label>Paste a trip string (optional)</label>
+      <input type="text" id="trip-input" placeholder="LAX &#8594; BOS &#8594; MCO &#8594; JFK">
+      <p class="hint">Airport codes separated by &#8594;, -&gt;, or commas. Then tap Parse.</p>
+      <button class="add-city" style="margin-top:8px;" onclick="parseTrip()">Parse trip</button>
+
+      <label style="margin-top:14px;">Current City</label>
+      <div class="row-flex">
+        <div class="select-wrap">
+          <select id="current-city">
+            <option value="">Select current city&hellip;</option>
+          </select>
+        </div>
+        <button class="geo-btn" id="geo-btn" onclick="detectLocation()" title="Detect my location">&#128205;</button>
+      </div>
+
+      <label style="margin-top:14px;">Upcoming Cities (optional)</label>
+      <div id="upcoming-list"></div>
+      <button class="add-city" id="add-city-btn" onclick="addUpcomingCity()">+ Add city</button>
+    </div>
+
+    <button class="cta" onclick="calculate()">Find the Best Place to Buy</button>
+
+  </div>
+
+  <div id="results">
+    <div id="holiday-banners"></div>
+    <div id="verdict-box"></div>
+    <div id="city-list"></div>
+    <button class="report-btn" onclick="reportOutdated()">&#9873; Report an outdated rule</button>
+    <p class="disclaimer">
+      Estimated savings only &mdash; not guaranteed. Tax rules change.<br>
+      Always verify with the official source before a major purchase.<br>
+      <a href="#" onclick="showForm(); return false;">&#8592; Recalculate</a>
+    </p>
+  </div>
+
+</div>
+
+<script src="data.js"></script>
+<script>
+  const sortedCities = [...TAX_RULES].sort((a, b) => a.city.localeCompare(b.city));
+
+  ['home-city', 'current-city'].forEach(function(id) {
+    var sel = document.getElementById(id);
+    sortedCities.forEach(function(c) {
+      var opt = document.createElement('option');
+      opt.value = c.code;
+      opt.textContent = c.city + ', ' + c.state + ' (' + c.code + ')';
+      sel.appendChild(opt);
+    });
+  });
+
+  var upcomingCount = 0;
+  var lastCalcState = {};
+
+  function showForm() {
+    document.getElementById('results').style.display = 'none';
+    document.getElementById('form-section').style.display = 'block';
+  }
+
+  // ── 1. Geolocation ────────────────────────────────────────────
+  function detectLocation() {
+    var btn = document.getElementById('geo-btn');
+    if (!navigator.geolocation) { alert('Geolocation not supported.'); return; }
+    btn.disabled = true;
+    btn.textContent = '\u23F3';
+    navigator.geolocation.getCurrentPosition(
+      function(pos) {
+        var code = nearestCity(pos.coords.latitude, pos.coords.longitude);
+        if (code) {
+          document.getElementById('current-city').value = code;
+        } else {
+          alert('Could not match your location to a supported city.');
+        }
+        btn.disabled = false;
+        btn.textContent = '\uD83D\uDCCD';
+      },
+      function() {
+        alert('Location access denied or unavailable.');
+        btn.disabled = false;
+        btn.textContent = '\uD83D\uDCCD';
+      },
+      { timeout: 8000 }
+    );
+  }
+
+  // ── 2. Trip string parser ──────────────────────────────────────
+  function parseTrip() {
+    var raw = document.getElementById('trip-input').value.trim();
+    if (!raw) return;
+    var tokens = raw.toUpperCase().split(/[\s,\-\u2192>]+/).filter(function(t) { return t.length >= 3; });
+    var codes = tokens.map(function(t) {
+      var byCode = TAX_RULES.find(function(c) { return c.code === t; });
+      if (byCode) return byCode.code;
+      var byCity = TAX_RULES.find(function(c) { return c.city.toUpperCase().startsWith(t); });
+      return byCity ? byCity.code : null;
+    }).filter(Boolean);
+
+    if (codes.length === 0) { alert('No recognized cities found. Use airport codes like LAX, BOS, MCO.'); return; }
+
+    document.getElementById('current-city').value = codes[0];
+    document.getElementById('upcoming-list').innerHTML = '';
+    upcomingCount = 0;
+    document.getElementById('add-city-btn').style.display = 'block';
+    codes.slice(1, 4).forEach(function(code) { addUpcomingCity(code); });
+  }
+
+  // ── Upcoming city rows ─────────────────────────────────────────
+  function addUpcomingCity(preselect) {
+    if (upcomingCount >= 3) return;
+    upcomingCount++;
+    var id = 'upcoming-' + upcomingCount;
+    var div = document.createElement('div');
+    div.className = 'trip-row';
+    div.id = 'row-' + id;
+    var opts = sortedCities.map(function(c) {
+      return '<option value="' + c.code + '">' + c.city + ', ' + c.state + ' (' + c.code + ')</option>';
+    }).join('');
+    div.innerHTML =
+      '<div class="select-wrap"><select id="' + id + '"><option value="">Select city&hellip;</option>' + opts + '</select></div>' +
+      '<button class="remove-btn" onclick="removeCity(\'row-' + id + '\')">&#215;</button>';
+    document.getElementById('upcoming-list').appendChild(div);
+    if (preselect) document.getElementById(id).value = preselect;
+    if (upcomingCount >= 3) document.getElementById('add-city-btn').style.display = 'none';
+  }
+
+  function removeCity(rowId) {
+    document.getElementById(rowId).remove();
+    upcomingCount--;
+    document.getElementById('add-city-btn').style.display = 'block';
+  }
+
+  // ── Helpers ────────────────────────────────────────────────────
+  function fmt(n) {
+    return n.toLocaleString('en-US', { style: 'currency', currency: 'USD' });
+  }
+
+  function fmtPct(r) {
+    return (r * 100).toFixed(3).replace(/\.?0+$/, '') + '%';
+  }
+
+  // ── Calculate ──────────────────────────────────────────────────
+  function calculate() {
+    var homeCode = document.getElementById('home-city').value;
+    var currentCode = document.getElementById('current-city').value;
+    var category = document.getElementById('category').value;
+    var price = parseFloat(document.getElementById('price').value);
+
+    if (!homeCode || !currentCode || !price || price <= 0) {
+      alert('Please fill in home city, current city, and price.');
+      return;
+    }
+
+    var upcomingCodes = [];
+    for (var i = 1; i <= upcomingCount; i++) {
+      var el = document.getElementById('upcoming-' + i);
+      if (el && el.value) upcomingCodes.push(el.value);
+    }
+
+    lastCalcState = { homeCode: homeCode, currentCode: currentCode, upcomingCodes: upcomingCodes, category: category, price: price };
+
+    var data = compareTrip(homeCode, currentCode, upcomingCodes, category, price);
+    if (!data) { alert('Could not find city data.'); return; }
+
+    renderResults(data, category, price);
+  }
+
+  // ── 3. Tax holiday banners ─────────────────────────────────────
+  function renderHolidayBanners(allCodes, category) {
+    var container = document.getElementById('holiday-banners');
+    container.innerHTML = '';
+    var today = new Date();
+    allCodes.forEach(function(code) {
+      var holidays = checkHolidays(code, category, today);
+      holidays.forEach(function(h) {
+        var city = getCityByCode(code);
+        var div = document.createElement('div');
+        div.className = 'holiday-banner';
+        div.innerHTML =
+          '<strong>&#127881; Tax Holiday Active &mdash; ' + h.label + '</strong>' +
+          h.note +
+          '<br><a class="source-link" href="' + h.source + '" target="_blank">&#128206; Official source</a>';
+        container.appendChild(div);
+      });
+    });
+  }
+
+  // ── 4. Report outdated rule ────────────────────────────────────
+  function reportOutdated() {
+    var s = lastCalcState;
+    var cities = [s.currentCode].concat(s.upcomingCodes || []).filter(Boolean).join(', ');
+    var subject = encodeURIComponent('TaxWise: Outdated rule report');
+    var body = encodeURIComponent(
+      'Hi,\n\nI think a tax rule may be outdated in TaxWise.\n\n' +
+      'Home city: ' + (s.homeCode || '') + '\n' +
+      'Trip cities: ' + cities + '\n' +
+      'Category: ' + (s.category || '') + '\n' +
+      'Price: $' + (s.price || '') + '\n\n' +
+      'What seems wrong:\n[Describe the issue here]\n\n' +
+      'Official source (if you have it):\n[URL]'
+    );
+    window.location.href = 'mailto:captahole@pm.me?subject=' + subject + '&body=' + body;
+  }
+
+  // ── Render results ─────────────────────────────────────────────
+  function renderResults(data, category, price) {
+    var home = data.home, homeTax = data.homeTax, results = data.results;
+    var best = results[0];
+
+    renderHolidayBanners(results.map(function(r) { return r.code; }), category);
+
+    var verdictBox = document.getElementById('verdict-box');
+    var isMeaningful = best.savings > 0.50;
+    var isHome = best.savings < 0;
+
+    if (isHome) {
+      verdictBox.innerHTML =
+        '<div class="verdict neutral">' +
+        '<div class="verdict-label">Buy at Home</div>' +
+        '<div class="verdict-city">' + home.city + '</div>' +
+        '<div class="verdict-savings" style="color:var(--yellow)">Home has the lowest tax on this trip</div>' +
+        '</div>';
+    } else if (!isMeaningful) {
+      var maxSav = Math.max.apply(null, results.map(function(r) { return r.savings; }));
+      verdictBox.innerHTML =
+        '<div class="verdict neutral">' +
+        '<div class="verdict-label">No Meaningful Difference</div>' +
+        '<div class="verdict-city">' + best.city + '</div>' +
+        '<div class="verdict-savings" style="color:var(--yellow)">Max savings: ' + fmt(maxSav) + '</div>' +
+        '</div>';
+    } else {
+      verdictBox.innerHTML =
+        '<div class="verdict best">' +
+        '<div class="verdict-label">&#10003; Buy it in</div>' +
+        '<div class="verdict-city">' + best.city + '</div>' +
+        '<div class="verdict-savings">Estimated savings: ' + fmt(best.savings) + ' vs. home</div>' +
+        '</div>';
+    }
+
+    var cityList = document.getElementById('city-list');
+    cityList.innerHTML = '';
+
+    var homeDiv = document.createElement('div');
+    homeDiv.className = 'home-row';
+    homeDiv.innerHTML = buildCityRow(home.city, home.state, homeTax, price, true, false, category, undefined, home.code);
+    cityList.appendChild(homeDiv);
+
+    results.forEach(function(r, i) {
+      var div = document.createElement('div');
+      div.className = 'city-row' + (i === 0 && isMeaningful ? ' winner' : '');
+      div.innerHTML = buildCityRow(r.city, r.state, { tax: r.tax, rate: r.rate, note: r.note, source: r.source, verified: r.verified }, price, false, i === 0 && isMeaningful, category, r.savings, r.code);
+      cityList.appendChild(div);
+    });
+
+    document.getElementById('form-section').style.display = 'none';
+    document.getElementById('results').style.display = 'block';
+    window.scrollTo(0, 0);
+  }
+
+  function buildCityRow(city, state, taxInfo, price, isHome, isBest, category, savings, cityCode) {
+    var taxClass = taxInfo.tax === 0 ? 'zero' : taxInfo.tax < price * 0.05 ? 'low' : '';
+    var badge = isHome
+      ? '<span class="badge badge-home">Home</span>'
+      : isBest ? '<span class="badge badge-best">Best</span>' : '';
+
+    var holidays = cityCode ? checkHolidays(cityCode, category, new Date()) : [];
+    var holidayBadge = holidays.length > 0 ? '<span class="badge badge-holiday">&#127881; Holiday</span>' : '';
+
+    var savingsLine = '';
+    if (!isHome && savings !== undefined) {
+      var color = savings > 0 ? 'var(--green)' : 'var(--danger)';
+      var arrow = savings > 0 ? '\u2193 Save ' : '\u2191 Pay extra ';
+      savingsLine = '<div style="font-size:12px;color:' + color + ';margin-top:4px;">' + arrow + fmt(Math.abs(savings)) + ' vs. home</div>';
+    }
+
+    var rateBreakdown = taxInfo.rate > 0 ? '<div>Effective rate: ' + fmtPct(taxInfo.rate) + '</div>' : '';
+    var noteHtml = taxInfo.note ? '<div>' + taxInfo.note + '</div>' : '';
+    var sourceHtml = taxInfo.source
+      ? '<a class="source-link" href="' + taxInfo.source + '" target="_blank">&#128206; Official source &middot; Last verified ' + taxInfo.verified + '</a>'
+      : '';
+
+    return '<div class="city-row-header">' +
+      '<span class="city-name">' + city + ', ' + state + badge + holidayBadge + '</span>' +
+      '<span class="city-tax ' + taxClass + '">' + fmt(taxInfo.tax) + '</span>' +
+      '</div>' +
+      savingsLine +
+      '<div class="city-detail">' + rateBreakdown + noteHtml + sourceHtml + '</div>';
+  }
+</script>
+</body>
+</html>

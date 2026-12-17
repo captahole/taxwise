@@ -1,0 +1,36 @@
+name: Quarterly Tax Rate Audit
+
+on:
+  schedule:
+    # Feb 21, May 21, Aug 21, Nov 21 at 08:00 UTC
+    # (day after SST quarterly files are due)
+    - cron: '0 8 21 2 *'
+    - cron: '0 8 21 5 *'
+    - cron: '0 8 21 8 *'
+    - cron: '0 8 21 11 *'
+  workflow_dispatch:  # allow manual trigger from GitHub UI
+
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Run audit
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPO: ${{ github.repository }}
+        run: python scripts/audit.py
