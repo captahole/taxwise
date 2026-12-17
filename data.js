@@ -230,6 +230,18 @@ const TAX_RULES = [
     verified: "2025-01"
   },
   {
+    city: "Fort Lauderdale", state: "FL", code: "FLL",
+    categories: {
+      clothing:    { rate: 0.07, state: 0.06, county: 0.01 },
+      electronics: { rate: 0.07, state: 0.06, county: 0.01 },
+      cosmetics:   { rate: 0.07, state: 0.06, county: 0.01 },
+      general:     { rate: 0.07, state: 0.06, county: 0.01 },
+      alcohol:     { rate: 0.07, state: 0.06, county: 0.01, plus_excise: true }
+    },
+    source: "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
+    verified: "2025-01"
+  },
+  {
     city: "Philadelphia", state: "PA", code: "PHL",
     categories: {
       clothing: { rate: 0.0, note: "Clothing exempt from PA sales tax", state: 0.0 },
@@ -261,6 +273,7 @@ function calculateTax(cityData, category, price) {
 }
 
 const CITY_COORDS = {
+  FLL: [26.0726, -80.1527],
   JFK: [40.6413, -73.7781], LAX: [33.9425, -118.4081], ORD: [41.9742, -87.9073],
   MIA: [25.7959, -80.2870], BOS: [42.3656, -71.0096], MCO: [28.4312, -81.3081],
   SEA: [47.4502, -122.3088], DFW: [32.8998, -97.0403], DEN: [39.8561, -104.6737],
@@ -290,7 +303,7 @@ const TAX_HOLIDAYS = [
   },
   {
     code: 'FL-2025-BTS', label: 'Florida Back-to-School Tax Holiday',
-    cities: ['MIA', 'MCO'],
+    cities: ['MIA', 'MCO', 'FLL'],
     categories: ['clothing', 'general'],
     start: '08-01', end: '08-11', year: 2025,
     note: 'Clothing ≤$100/item, school supplies ≤$50/item exempt.',
