@@ -451,7 +451,7 @@
     var d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, 1);
     var months = (new Date() - d) / (1000*60*60*24*30);
     if (months < 12) return { label: 'Last verified ' + verified, cls: 'conf-high' };
-    if (months < 18) return { label: 'Verify recommended (' + verified + ')', cls: 'conf-med' };
+    if (months < 24) return { label: 'Verify recommended (' + verified + ')', cls: 'conf-med' };
     return { label: 'Needs re-verification (' + verified + ')', cls: 'conf-low' };
   }
 

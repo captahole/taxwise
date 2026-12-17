@@ -11,7 +11,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.08875, state: 0.04, county: 0.045, city: 0.04875, plus_excise: true }
     },
     source: "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/clothing.htm",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Los Angeles", state: "CA", code: "LAX",
@@ -23,7 +23,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.1025, state: 0.0725, county: 0.01, city: 0.0025, special: 0.015, plus_excise: true }
     },
     source: "https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Chicago", state: "IL", code: "ORD",
@@ -35,7 +35,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.1025, state: 0.0625, county: 0.0175, city: 0.0125, special: 0.01, plus_excise: true }
     },
     source: "https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/tax_list.html",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Miami", state: "FL", code: "MIA",
@@ -47,7 +47,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.07, state: 0.06, county: 0.01, plus_excise: true }
     },
     source: "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Boston", state: "MA", code: "BOS",
@@ -59,7 +59,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.0625, state: 0.0625, plus_excise: true }
     },
     source: "https://www.mass.gov/info-details/sales-and-use-tax",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Orlando", state: "FL", code: "MCO",
@@ -71,7 +71,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.065, state: 0.06, county: 0.005, plus_excise: true }
     },
     source: "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Seattle", state: "WA", code: "SEA",
@@ -83,7 +83,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.1025, state: 0.065, city: 0.036, special: 0.0015, plus_excise: true }
     },
     source: "https://dor.wa.gov/taxes-rates/sales-and-use-tax-rates",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Dallas", state: "TX", code: "DFW",
@@ -95,7 +95,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.0825, state: 0.0625, city: 0.02, plus_excise: true }
     },
     source: "https://comptroller.texas.gov/taxes/sales/",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Denver", state: "CO", code: "DEN",
@@ -107,7 +107,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.0886, state: 0.029, county: 0.0025, city: 0.0488, special: 0.0083, plus_excise: true }
     },
     source: "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Revenue-Division/Sales-Use-Tax",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Las Vegas", state: "NV", code: "LAS",
@@ -119,7 +119,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.0838, state: 0.046, county: 0.0378, plus_excise: true }
     },
     source: "https://tax.nv.gov/FAQs/Sales_Tax_Information___FAQ_s/",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Portland", state: "OR", code: "PDX",
@@ -131,7 +131,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.0, note: "Oregon has no sales tax (excise included in price)", state: 0.0 }
     },
     source: "https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Atlanta", state: "GA", code: "ATL",
@@ -143,7 +143,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.089, state: 0.04, county: 0.03, city: 0.019, plus_excise: true }
     },
     source: "https://dor.georgia.gov/taxes/business-taxes/sales-use-tax",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Phoenix", state: "AZ", code: "PHX",
@@ -155,7 +155,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.086, state: 0.056, city: 0.03, plus_excise: true }
     },
     source: "https://azdor.gov/transaction-privilege-tax",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Minneapolis", state: "MN", code: "MSP",
@@ -167,7 +167,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.08025, state: 0.06875, county: 0.005, special: 0.0065, plus_excise: true }
     },
     source: "https://www.revenue.state.mn.us/sales-tax-rate-guide",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Washington DC", state: "DC", code: "DCA",
@@ -179,7 +179,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.1, state: 0.1, note: "DC alcohol rate is 10%" }
     },
     source: "https://otr.cfo.dc.gov/page/sales-and-use-tax",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "San Francisco", state: "CA", code: "SFO",
@@ -191,7 +191,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.08625, state: 0.0725, county: 0.01, special: 0.00375, plus_excise: true }
     },
     source: "https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Honolulu", state: "HI", code: "HNL",
@@ -203,7 +203,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.045, state: 0.04, county: 0.005, plus_excise: true }
     },
     source: "https://tax.hawaii.gov/geninfo/taxrates/",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Nashville", state: "TN", code: "BNA",
@@ -215,7 +215,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.0975, state: 0.07, county: 0.0275, plus_excise: true }
     },
     source: "https://www.tn.gov/revenue/taxes/sales-and-use-tax.html",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "New Orleans", state: "LA", code: "MSY",
@@ -227,7 +227,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.0945, state: 0.0445, county: 0.05, plus_excise: true }
     },
     source: "https://revenue.louisiana.gov/SalesTax",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Fort Lauderdale", state: "FL", code: "FLL",
@@ -239,7 +239,7 @@ const TAX_RULES = [
       alcohol:     { rate: 0.07, state: 0.06, county: 0.01, plus_excise: true }
     },
     source: "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
-    verified: "2025-01"
+    verified: "2026-12"
   },
   {
     city: "Philadelphia", state: "PA", code: "PHL",
@@ -251,7 +251,7 @@ const TAX_RULES = [
       alcohol: { rate: 0.08, state: 0.06, city: 0.02, plus_excise: true }
     },
     source: "https://www.revenue.pa.gov/TaxTypes/SUT/Pages/default.aspx",
-    verified: "2025-01"
+    verified: "2026-12"
   }
 ];
 
