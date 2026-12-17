@@ -253,6 +253,24 @@
     word-break: break-all;
   }
 
+  .back-btn {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--text);
+    font-size: 16px;
+    font-weight: 600;
+    padding: 15px;
+    width: 100%;
+    cursor: pointer;
+    margin-top: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .back-btn:active { opacity: 0.75; }
+
   .report-btn {
     background: none;
     border: 1px solid var(--border);
@@ -348,11 +366,11 @@
     <div id="holiday-banners"></div>
     <div id="verdict-box"></div>
     <div id="city-list"></div>
+    <button class="back-btn" onclick="showForm()">&#8592; New Search</button>
     <button class="report-btn" onclick="reportOutdated()">&#9873; Report an outdated rule</button>
     <p class="disclaimer">
       Estimated savings only &mdash; not guaranteed. Tax rules change.<br>
-      Always verify with the official source before a major purchase.<br>
-      <a href="#" onclick="showForm(); return false;">&#8592; Recalculate</a>
+      Always verify with the official source before a major purchase.
     </p>
   </div>
 
@@ -521,7 +539,13 @@
       'What seems wrong:\n[Describe the issue here]\n\n' +
       'Official source (if you have it):\n[URL]'
     );
-    window.location.href = 'mailto:captahole@pm.me?subject=' + subject + '&body=' + body;
+    var a = document.createElement('a');
+    a.href = 'mailto:captahole@pm.me?subject=' + subject + '&body=' + body;
+    a.target = '_blank';
+    a.rel = 'noopener';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
   }
 
   // ── Render results ─────────────────────────────────────────────

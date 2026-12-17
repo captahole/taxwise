@@ -358,3 +358,5 @@ function compareTrip(homeCode, currentCode, upcomingCodes, category, price) {
   results.sort((a, b) => b.savings - a.savings);
   return { home, homeTax, results };
 }
+
+// ── Additional JetBlue cities appended ──────────────────────────────────────

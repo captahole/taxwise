@@ -70,7 +70,17 @@ SST_CATEGORY_MAP = {
 }
 
 
-def fetch_sst_rates():
+def _safe_float(val):
+    """Convert to float, guarding against NaN/inf strings from malformed CSV rows."""
+    try:
+        f = float(val or 0)
+        if f != f or f == float('inf') or f == float('-inf'):  # NaN or inf check
+            return 0.0
+        return f
+    except (ValueError, TypeError):
+        return 0.0
+
+
     """Download SST rate ZIP and parse the rate CSV."""
     print("Downloading SST rate file...")
     try:
@@ -91,16 +101,27 @@ def fetch_sst_rates():
         print(f"Parsing {csv_name}...")
         with z.open(csv_name) as f:
             reader = csv.DictReader(io.TextIOWrapper(f, encoding='utf-8-sig'))
+            # Validate expected columns exist before processing
+            expected_cols = {'ZipCode', 'StateRate', 'CountyRate', 'CityRate', 'SpecialRate'}
+            first_row = next(reader, None)
+            if first_row is None:
+                print("ERROR: SST CSV is empty")
+                return {}
+            missing = expected_cols - set(first_row.keys())
+            if missing:
+                print(f"ERROR: SST CSV missing expected columns: {missing}")
+                print(f"  Found columns: {list(first_row.keys())}")
+                return {}
             # Build a ZIP -> combined rate lookup
             zip_rates = {}
-            for row in reader:
+            for row in all_rows:
                 zip_code = row.get('ZipCode', '').strip().zfill(5)
                 if zip_code:
                     try:
-                        state_rate  = float(row.get('StateRate', 0) or 0)
-                        county_rate = float(row.get('CountyRate', 0) or 0)
-                        city_rate   = float(row.get('CityRate', 0) or 0)
-                        special     = float(row.get('SpecialRate', 0) or 0)
+                        state_rate  = _safe_float(row.get('StateRate', 0))
+                        county_rate = _safe_float(row.get('CountyRate', 0))
+                        city_rate   = _safe_float(row.get('CityRate', 0))
+                        special     = _safe_float(row.get('SpecialRate', 0))
                         combined    = state_rate + county_rate + city_rate + special
                         zip_rates[zip_code] = {
                             'combined': combined,
@@ -109,7 +130,7 @@ def fetch_sst_rates():
                             'city':     city_rate,
                             'special':  special,
                         }
-                    except (ValueError, TypeError):
+                    except (ValueError, TypeError, ArithmeticError):
                         continue
 
     # Map ZIP rates to airport codes

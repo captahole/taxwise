@@ -13,8 +13,10 @@ Requires:
 
 import os
 import re
+import sys
 import json
-import datetime
+import html
+import datetime as dt
 from dotenv import load_dotenv
 from github import Github
 from fetch_sst import fetch_sst_rates
@@ -49,7 +51,6 @@ def build_findings(current, sst, non_sst):
     """Compare scraped rates to current data.js rates."""
     all_scraped = {**sst, **non_sst}
     findings = []
-    today = datetime.date.today().isoformat()
 
     for code, scraped in all_scraped.items():
         new_rate = scraped.get('combined', 0)
@@ -96,10 +97,14 @@ def build_pr_body(findings, run_date):
         lines.append("| Code | City | Old Rate | New Rate | Diff | Source |")
         lines.append("|------|------|----------|----------|------|--------|")
         for f in changed:
+            safe_city   = html.escape(str(f['city']))
+            safe_state  = html.escape(str(f['state']))
+            safe_code   = html.escape(str(f['code']))
+            safe_source = html.escape(str(f['source']))
             lines.append(
-                f"| {f['code']} | {f['city']}, {f['state']} "
+                f"| {safe_code} | {safe_city}, {safe_state} "
                 f"| {f['old_rate']*100:.3f}% | {f['new_rate']*100:.3f}% "
-                f"| {f['diff']*100:.3f}% | [source]({f['source']}) |"
+                f"| {f['diff']*100:.3f}% | [source]({safe_source}) |"
             )
         lines.append("")
 
@@ -108,9 +113,13 @@ def build_pr_body(findings, run_date):
         lines.append("| Code | City | Rate | Source |")
         lines.append("|------|------|------|--------|")
         for f in new:
+            safe_city   = html.escape(str(f['city']))
+            safe_state  = html.escape(str(f['state']))
+            safe_code   = html.escape(str(f['code']))
+            safe_source = html.escape(str(f['source']))
             lines.append(
-                f"| {f['code']} | {f['city']}, {f['state']} "
-                f"| {f['new_rate']*100:.3f}% | [source]({f['source']}) |"
+                f"| {safe_code} | {safe_city}, {safe_state} "
+                f"| {f['new_rate']*100:.3f}% | [source]({safe_source}) |"
             )
         lines.append("")
 
@@ -158,7 +167,7 @@ def open_pr(findings, run_date):
 
 
 def main():
-    run_date = datetime.date.today().isoformat()
+    run_date = dt.datetime.now(dt.timezone.utc).date().isoformat()
     print(f"=== TaxWise Audit {run_date} ===")
 
     print("\n[1/3] Fetching SST rates...")
@@ -174,11 +183,10 @@ def main():
     print(f"\nFindings: {len(findings)} ({sum(1 for f in findings if f['status']=='CHANGED')} changed, "
           f"{sum(1 for f in findings if f['status']=='NEW')} new)")
 
-    if GITHUB_TOKEN:
-        open_pr(findings, run_date)
-    else:
-        print("\nNo GITHUB_TOKEN — printing PR body instead:\n")
-        print(build_pr_body(findings, run_date))
+    if not GITHUB_TOKEN:
+        print("ERROR: GITHUB_TOKEN not set.", file=sys.stderr)
+        sys.exit(1)
+    open_pr(findings, run_date)
 
 
 if __name__ == "__main__":
