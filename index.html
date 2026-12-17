@@ -515,22 +515,39 @@
   // Share result
   function shareResult() {
     var s = lastCalcState;
-    if (!s.homeCode) return;
+    if (!s.homeCode) { showToast('Run a comparison first.'); return; }
     var params = new URLSearchParams({
       home: s.homeCode, cur: s.currentCode,
       up: (s.upcomingCodes || []).join(','),
       cat: s.category, price: s.price
     });
     var url = window.location.origin + window.location.pathname + '?' + params.toString();
+    // Native share sheet (mobile)
     if (navigator.share) {
-      navigator.share({ title: 'TaxWise comparison', url: url });
-    } else {
-      navigator.clipboard.writeText(url).then(function() {
-        showToast('Link copied to clipboard!');
-      }).catch(function() {
-        prompt('Copy this link:', url);
-      });
+      navigator.share({ title: 'TaxWise — ' + s.category + ' in ' + s.currentCode, url: url }).catch(function() {});
+      return;
     }
+    // Clipboard API (HTTPS desktop)
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function() {
+        showToast('\u2705 Link copied!');
+      }).catch(function() { fallbackCopy(url); });
+      return;
+    }
+    fallbackCopy(url);
+  }
+
+  function fallbackCopy(url) {
+    var ta = document.createElement('textarea');
+    ta.value = url;
+    ta.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);' +
+      'width:90vw;padding:12px;background:var(--surface);color:var(--text);' +
+      'border:1px solid var(--border);border-radius:10px;font-size:13px;z-index:999;';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    try { document.execCommand('copy'); showToast('\u2705 Link copied!'); }
+    catch(e) { showToast('Copy the link above'); return; }
+    setTimeout(function() { document.body.removeChild(ta); }, 2000);
   }
 
   // Load from URL params on page load
