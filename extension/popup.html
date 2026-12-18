@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<title>TaxWise</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #0f0f13; --surface: #1a1a22; --surface2: #22222e;
+    --border: #2e2e3e; --accent: #6c63ff; --accent2: #00d4aa;
+    --danger: #ff5f5f; --text: #f0f0f5; --muted: #888899;
+    --green: #00d4aa; --yellow: #f5c842; --radius: 12px;
+  }
+  [data-theme="light"] {
+    --bg: #f4f4f8; --surface: #ffffff; --surface2: #ebebf2;
+    --border: #dddde8; --text: #111118; --muted: #666677;
+  }
+
+  body {
+    width: 360px; min-height: 200px; max-height: 580px;
+    overflow-y: auto; overflow-x: hidden;
+    background: var(--bg); color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
+    font-size: 13px;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px 10px; border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; background: var(--bg); z-index: 10;
+  }
+  .logo { display: flex; align-items: center; gap: 7px; }
+  .logo-icon { font-size: 18px; }
+  .logo-text { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; }
+  .logo-sub { font-size: 10px; color: var(--muted); }
+  .header-right { display: flex; gap: 6px; align-items: center; }
+  .icon-btn { background: none; border: 1px solid var(--border); border-radius: 8px;
+    color: var(--text); font-size: 13px; padding: 4px 8px; cursor: pointer; }
+  .icon-btn:hover { border-color: var(--accent); }
+
+  /* ── Body ── */
+  .body { padding: 12px 14px; display: flex; flex-direction: column; gap: 10px; }
+
+  /* ── Field ── */
+  .field-label { font-size: 11px; color: var(--muted); margin-bottom: 4px; font-weight: 500; }
+
+  /* ── Autocomplete ── */
+  .ac-wrap { position: relative; }
+  .ac-input {
+    width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 9px; color: var(--text); font-size: 13px;
+    padding: 9px 32px 9px 11px; outline: none; font-family: inherit;
+  }
+  .ac-input:focus { border-color: var(--accent); }
+  .ac-input.has-value { border-color: var(--accent2); }
+  .ac-clear { position: absolute; right: 9px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--muted); font-size: 13px;
+    cursor: pointer; display: none; padding: 2px; line-height: 1; }
+  .ac-input.has-value ~ .ac-clear { display: block; }
+  .ac-dropdown {
+    position: absolute; top: calc(100% + 3px); left: 0; right: 0; z-index: 400;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 9px;
+    overflow: hidden; box-shadow: 0 6px 20px rgba(0,0,0,0.5);
+    display: none; max-height: 180px; overflow-y: auto;
+  }
+  .ac-dropdown.open { display: block; }
+  .ac-item { padding: 8px 11px; cursor: pointer; font-size: 13px;
+    display: flex; justify-content: space-between; align-items: center; }
+  .ac-item:hover, .ac-item.focused { background: var(--surface2); }
+  .ac-item-code { font-size: 10px; color: var(--muted); margin-left: 6px; white-space: nowrap; }
+  .ac-empty { padding: 8px 11px; font-size: 12px; color: var(--muted); }
+
+  /* ── City row (home + current side by side) ── */
+  .city-row { display: flex; gap: 8px; }
+  .city-row .ac-wrap { flex: 1; }
+  .geo-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 9px;
+    color: var(--text); font-size: 15px; padding: 9px 10px; cursor: pointer;
+    flex-shrink: 0; line-height: 1; align-self: flex-end; }
+  .geo-btn:hover { border-color: var(--accent); }
+  .geo-btn:disabled { opacity: 0.4; cursor: default; }
+
+  /* ── Category chips ── */
+  .cat-chips { display: flex; flex-wrap: wrap; gap: 5px; }
+  .cat-chip { background: var(--surface2); border: 1px solid var(--border); border-radius: 20px;
+    color: var(--muted); font-size: 11px; padding: 4px 10px; cursor: pointer;
+    display: flex; align-items: center; gap: 4px; white-space: nowrap; }
+  .cat-chip.active { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+
+  /* ── Price ── */
+  .price-row { display: flex; gap: 6px; align-items: center; }
+  .price-wrap { position: relative; flex: 1; }
+  .price-wrap::before { content: '$'; position: absolute; left: 10px; top: 50%;
+    transform: translateY(-50%); color: var(--muted); font-size: 13px; pointer-events: none; }
+  .price-wrap input { width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 9px; color: var(--text); font-size: 13px; padding: 9px 10px 9px 22px;
+    outline: none; font-family: inherit; }
+  .price-wrap input:focus { border-color: var(--accent); }
+  .price-presets { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 5px; }
+  .preset-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 7px;
+    color: var(--muted); font-size: 11px; padding: 4px 8px; cursor: pointer; }
+  .preset-btn:hover, .preset-btn.active { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Divider ── */
+  .divider { height: 1px; background: var(--border); margin: 2px 0; }
+
+  /* ── Placeholder ── */
+  .placeholder { text-align: center; padding: 16px 10px; color: var(--muted); font-size: 12px; line-height: 1.8; }
+  .placeholder .ph-icon { font-size: 28px; margin-bottom: 6px; }
+  .ph-step { font-size: 11px; }
+  .ph-step.done { color: var(--green); }
+
+  /* ── Verdict ── */
+  .verdict { border-radius: 10px; padding: 12px 14px; text-align: center; }
+  .verdict.best { background: linear-gradient(135deg,#0d2e27,#0a2420); border: 1px solid var(--green); }
+  .verdict.neutral { background: var(--surface); border: 1px solid var(--border); }
+  .verdict-label { font-size: 10px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.8px; color: var(--green); margin-bottom: 4px; }
+  .verdict.neutral .verdict-label { color: var(--yellow); }
+  .verdict-city { font-size: 20px; font-weight: 700; letter-spacing: -0.3px; }
+  .verdict-savings { font-size: 13px; color: var(--green); margin-top: 3px; }
+  .verdict.neutral .verdict-savings { color: var(--yellow); }
+
+  /* ── Result rows ── */
+  .result-row { background: var(--surface); border: 1px solid var(--border);
+    border-radius: 10px; padding: 10px 12px; }
+  .result-row.winner { border-color: var(--green); background: rgba(13,46,39,0.2); }
+  .result-row.home-row { background: var(--surface2); opacity: 0.72; }
+  .result-header { display: flex; justify-content: space-between; align-items: center; }
+  .result-name { font-size: 13px; font-weight: 600; }
+  .result-tax { font-size: 13px; font-weight: 700; }
+  .result-tax.zero { color: var(--green); }
+  .result-tax.low  { color: var(--accent2); }
+  .result-savings { font-size: 11px; margin-top: 3px; }
+  .result-detail { font-size: 11px; color: var(--muted); margin-top: 4px; line-height: 1.5; }
+
+  /* ── Badges ── */
+  .badge { display: inline-block; font-size: 9px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.4px; padding: 1px 5px; border-radius: 20px; margin-left: 5px; vertical-align: middle; }
+  .badge-best    { background: var(--green);  color: #000; }
+  .badge-home    { background: var(--border); color: var(--muted); }
+  .badge-holiday { background: var(--yellow); color: #000; }
+
+  /* ── Callouts ── */
+  .zero-callout { background: linear-gradient(135deg,#0d2e27,#0a2420);
+    border: 1px solid var(--green); border-radius: 9px; padding: 8px 11px;
+    font-size: 11px; color: var(--green); font-weight: 600; }
+  .holiday-banner { background: linear-gradient(135deg,#2a1f00,#1f1700);
+    border: 1px solid var(--yellow); border-radius: 9px; padding: 8px 11px;
+    font-size: 11px; line-height: 1.5; }
+  .holiday-banner strong { color: var(--yellow); display: block; font-size: 11px; }
+
+  /* ── Source link ── */
+  .source-link { font-size: 10px; color: var(--accent); text-decoration: none; }
+
+  /* ── Confidence ── */
+  .conf-high { color: var(--green); }
+  .conf-med  { color: var(--yellow); }
+  .conf-low  { color: var(--danger); }
+
+  /* ── Footer ── */
+  .footer { display: flex; gap: 6px; padding: 10px 14px 12px; border-top: 1px solid var(--border); }
+  .btn-share { flex: 1; background: var(--accent); border: none; border-radius: 9px;
+    color: #fff; font-size: 12px; font-weight: 600; padding: 9px; cursor: pointer; }
+  .btn-open { background: none; border: 1px solid var(--border); border-radius: 9px;
+    color: var(--muted); font-size: 12px; padding: 9px 12px; cursor: pointer; white-space: nowrap; }
+  .btn-open:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* ── Recent ── */
+  .recent-item { display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .recent-item:last-child { border-bottom: none; }
+  .recent-item:hover .recent-label { color: var(--accent); }
+  .recent-label { font-size: 12px; font-weight: 500; }
+  .recent-meta  { font-size: 10px; color: var(--muted); margin-top: 1px; }
+
+  /* ── Toast ── */
+  .toast { position: fixed; bottom: 10px; left: 50%; transform: translateX(-50%) translateY(10px);
+    background: var(--surface); border: 1px solid var(--border); border-radius: 8px;
+    padding: 7px 14px; font-size: 12px; opacity: 0; transition: all 0.2s;
+    pointer-events: none; white-space: nowrap; z-index: 500; }
+  .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 4px; }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="logo">
+    <span class="logo-icon">✈️</span>
+    <div>
+      <div class="logo-text">TaxWise</div>
+      <div class="logo-sub">Buy it where it's cheaper</div>
+    </div>
+  </div>
+  <div class="header-right">
+    <button class="icon-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle theme">🌙</button>
+  </div>
+</div>
+
+<!-- Form -->
+<div class="body">
+
+  <!-- Cities -->
+  <div>
+    <div class="field-label">Home city</div>
+    <div class="ac-wrap">
+      <input type="text" class="ac-input" id="home-input" placeholder="City or airport code…" autocomplete="off" spellcheck="false">
+      <button class="ac-clear" id="home-clear" onclick="acHome.clear()">✕</button>
+      <input type="hidden" id="home-code">
+      <div class="ac-dropdown" id="home-drop"></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="field-label">Where you are now</div>
+    <div class="city-row">
+      <div class="ac-wrap">
+        <input type="text" class="ac-input" id="cur-input" placeholder="City or airport code…" autocomplete="off" spellcheck="false">
+        <button class="ac-clear" id="cur-clear" onclick="acCur.clear()">✕</button>
+        <input type="hidden" id="cur-code">
+        <div class="ac-dropdown" id="cur-drop"></div>
+      </div>
+      <button class="geo-btn" id="geo-btn" onclick="detectLocation()" title="Use my location">📍</button>
+    </div>
+  </div>
+
+  <!-- Category -->
+  <div>
+    <div class="field-label">Category</div>
+    <div class="cat-chips" id="cat-chips">
+      <button class="cat-chip active" data-val="clothing"    onclick="selectCat(this)">👗 Clothing</button>
+      <button class="cat-chip"        data-val="electronics" onclick="selectCat(this)">💻 Electronics</button>
+      <button class="cat-chip"        data-val="cosmetics"   onclick="selectCat(this)">💄 Beauty</button>
+      <button class="cat-chip"        data-val="general"     onclick="selectCat(this)">🛍️ General</button>
+      <button class="cat-chip"        data-val="alcohol"     onclick="selectCat(this)">🍷 Alcohol</button>
+      <button class="cat-chip"        data-val="groceries"   onclick="selectCat(this)">🛒 Groceries</button>
+      <button class="cat-chip"        data-val="restaurants" onclick="selectCat(this)">🍽️ Dining</button>
+    </div>
+    <input type="hidden" id="category" value="clothing">
+  </div>
+
+  <!-- Price -->
+  <div>
+    <div class="field-label">Price</div>
+    <div class="price-wrap">
+      <input type="number" id="price" placeholder="0.00" min="1" step="0.01" inputmode="decimal" oninput="onPriceInput()">
+    </div>
+    <div class="price-presets">
+      <button class="preset-btn" onclick="setPrice(50)">$50</button>
+      <button class="preset-btn" onclick="setPrice(100)">$100</button>
+      <button class="preset-btn" onclick="setPrice(250)">$250</button>
+      <button class="preset-btn" onclick="setPrice(500)">$500</button>
+      <button class="preset-btn" onclick="setPrice(1000)">$1,000</button>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- Recent -->
+  <div id="recent-section" style="display:none;">
+    <div class="field-label">Recent</div>
+    <div id="recent-list"></div>
+    <div class="divider" style="margin-top:8px;"></div>
+  </div>
+
+  <!-- Results -->
+  <div id="results">
+    <div class="placeholder" id="placeholder">
+      <div class="ph-icon">✈️</div>
+      <div>Enter home city, current city &amp; price.</div>
+      <div id="ph-steps" style="margin-top:6px;"></div>
+    </div>
+    <div id="results-content" style="display:none;">
+      <div id="zero-callout" style="margin-bottom:8px;"></div>
+      <div id="holiday-banners"></div>
+      <div id="verdict-box" style="margin-bottom:8px;"></div>
+      <div id="city-list" style="display:flex;flex-direction:column;gap:6px;"></div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Footer -->
+<div class="footer" id="footer" style="display:none;">
+  <button class="btn-share" onclick="shareResult()">🔗 Share</button>
+  <button class="btn-open"  onclick="openWebApp()">↗ Full app</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="../data.js"></script>
+<script src="popup.js"></script>
+</body>
+</html>

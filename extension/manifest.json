@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "TaxWise",
+  "short_name": "TaxWise",
+  "description": "Instantly compare sales tax across your trip cities. Know where to buy it.",
+  "version": "1.0.0",
+  "icons": {
+    "16":  "icons/icon16.png",
+    "48":  "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16":  "icons/icon16.png",
+      "48":  "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "TaxWise — Buy it where it's cheaper"
+  },
+  "permissions": ["storage"],
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self'"
+  }
+}
