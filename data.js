@@ -8,7 +8,9 @@ const TAX_RULES = [
       electronics: { rate: 0.08875, state: 0.04, county: 0.045, city: 0.04875 },
       cosmetics: { rate: 0.08875, state: 0.04, county: 0.045, city: 0.04875 },
       general: { rate: 0.08875, state: 0.04, county: 0.045, city: 0.04875 },
-      alcohol: { rate: 0.08875, state: 0.04, county: 0.045, city: 0.04875, plus_excise: true }
+      alcohol: { rate: 0.08875, state: 0.04, county: 0.045, city: 0.04875, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from NY sales tax" },
+      restaurants: { rate: 0.08875, note: "Restaurant meals & prepared food taxed at full rate" }
     },
     source: "https://www.tax.ny.gov/pubs_and_bulls/tg_bulletins/st/clothing.htm",
     verified: "2026-12"
@@ -20,7 +22,9 @@ const TAX_RULES = [
       electronics: { rate: 0.1025, state: 0.0725, county: 0.01, city: 0.0025, special: 0.015 },
       cosmetics: { rate: 0.1025, state: 0.0725, county: 0.01, city: 0.0025, special: 0.015 },
       general: { rate: 0.1025, state: 0.0725, county: 0.01, city: 0.0025, special: 0.015 },
-      alcohol: { rate: 0.1025, state: 0.0725, county: 0.01, city: 0.0025, special: 0.015, plus_excise: true }
+      alcohol: { rate: 0.1025, state: 0.0725, county: 0.01, city: 0.0025, special: 0.015, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from CA sales tax" },
+      restaurants: { rate: 0.1025, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx",
     verified: "2026-12"
@@ -32,7 +36,9 @@ const TAX_RULES = [
       electronics: { rate: 0.1025, state: 0.0625, county: 0.0175, city: 0.0125, special: 0.01 },
       cosmetics: { rate: 0.1025, state: 0.0625, county: 0.0175, city: 0.0125, special: 0.01 },
       general: { rate: 0.1025, state: 0.0625, county: 0.0175, city: 0.0125, special: 0.01 },
-      alcohol: { rate: 0.1025, state: 0.0625, county: 0.0175, city: 0.0125, special: 0.01, plus_excise: true }
+      alcohol: { rate: 0.1025, state: 0.0625, county: 0.0175, city: 0.0125, special: 0.01, plus_excise: true },
+      groceries: { rate: 0.01, state: 0.01, note: "IL groceries taxed at reduced 1% state rate; no local tax on groceries" },
+      restaurants: { rate: 0.1025, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://www.chicago.gov/city/en/depts/fin/supp_info/revenue/tax_list.html",
     verified: "2026-12"
@@ -44,7 +50,9 @@ const TAX_RULES = [
       electronics: { rate: 0.07, state: 0.06, county: 0.01 },
       cosmetics: { rate: 0.07, state: 0.06, county: 0.01 },
       general: { rate: 0.07, state: 0.06, county: 0.01 },
-      alcohol: { rate: 0.07, state: 0.06, county: 0.01, plus_excise: true }
+      alcohol: { rate: 0.07, state: 0.06, county: 0.01, plus_excise: true },
+      groceries: { rate: 0.0, note: "Groceries exempt from FL sales tax" },
+      restaurants: { rate: 0.07, note: "Restaurant meals taxed at full rate (6% state + 1% county)" }
     },
     source: "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
     verified: "2026-12"
@@ -56,7 +64,9 @@ const TAX_RULES = [
       electronics: { rate: 0.0625, state: 0.0625 },
       cosmetics: { rate: 0.0625, state: 0.0625 },
       general: { rate: 0.0625, state: 0.0625 },
-      alcohol: { rate: 0.0625, state: 0.0625, plus_excise: true }
+      alcohol: { rate: 0.0625, state: 0.0625, plus_excise: true },
+      groceries: { rate: 0.0, note: "Groceries exempt from MA sales tax" },
+      restaurants: { rate: 0.07, note: "Prepared food & restaurant meals: 6.25% state + 0.75% local meals excise" }
     },
     source: "https://www.mass.gov/info-details/sales-and-use-tax",
     verified: "2026-12"
@@ -68,7 +78,9 @@ const TAX_RULES = [
       electronics: { rate: 0.065, state: 0.06, county: 0.005 },
       cosmetics: { rate: 0.065, state: 0.06, county: 0.005 },
       general: { rate: 0.065, state: 0.06, county: 0.005 },
-      alcohol: { rate: 0.065, state: 0.06, county: 0.005, plus_excise: true }
+      alcohol: { rate: 0.065, state: 0.06, county: 0.005, plus_excise: true },
+      groceries: { rate: 0.0, note: "Groceries exempt from FL sales tax" },
+      restaurants: { rate: 0.065, note: "Restaurant meals taxed at full rate (6% state + 0.5% county)" }
     },
     source: "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
     verified: "2026-12"
@@ -80,7 +92,9 @@ const TAX_RULES = [
       electronics: { rate: 0.1025, state: 0.065, city: 0.036, special: 0.0015 },
       cosmetics: { rate: 0.1025, state: 0.065, city: 0.036, special: 0.0015 },
       general: { rate: 0.1025, state: 0.065, city: 0.036, special: 0.0015 },
-      alcohol: { rate: 0.1025, state: 0.065, city: 0.036, special: 0.0015, plus_excise: true }
+      alcohol: { rate: 0.1025, state: 0.065, city: 0.036, special: 0.0015, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from WA sales tax" },
+      restaurants: { rate: 0.1025, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://dor.wa.gov/taxes-rates/sales-and-use-tax-rates",
     verified: "2026-12"
@@ -92,7 +106,9 @@ const TAX_RULES = [
       electronics: { rate: 0.0825, state: 0.0625, city: 0.02 },
       cosmetics: { rate: 0.0825, state: 0.0625, city: 0.02 },
       general: { rate: 0.0825, state: 0.0625, city: 0.02 },
-      alcohol: { rate: 0.0825, state: 0.0625, city: 0.02, plus_excise: true }
+      alcohol: { rate: 0.0825, state: 0.0625, city: 0.02, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from TX sales tax" },
+      restaurants: { rate: 0.0825, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://comptroller.texas.gov/taxes/sales/",
     verified: "2026-12"
@@ -104,7 +120,9 @@ const TAX_RULES = [
       electronics: { rate: 0.0886, state: 0.029, county: 0.0025, city: 0.0488, special: 0.0083 },
       cosmetics: { rate: 0.0886, state: 0.029, county: 0.0025, city: 0.0488, special: 0.0083 },
       general: { rate: 0.0886, state: 0.029, county: 0.0025, city: 0.0488, special: 0.0083 },
-      alcohol: { rate: 0.0886, state: 0.029, county: 0.0025, city: 0.0488, special: 0.0083, plus_excise: true }
+      alcohol: { rate: 0.0886, state: 0.029, county: 0.0025, city: 0.0488, special: 0.0083, plus_excise: true },
+      groceries: { rate: 0.0481, state: 0.0, county: 0.0, city: 0.0481, note: "CO state exempts groceries; Denver city tax of 4.81% applies" },
+      restaurants: { rate: 0.0886, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://www.denvergov.org/Government/Agencies-Departments-Offices/Agencies-Departments-Offices-Directory/Department-of-Finance/Revenue-Division/Sales-Use-Tax",
     verified: "2026-12"
@@ -116,7 +134,9 @@ const TAX_RULES = [
       electronics: { rate: 0.0838, state: 0.046, county: 0.0378 },
       cosmetics: { rate: 0.0838, state: 0.046, county: 0.0378 },
       general: { rate: 0.0838, state: 0.046, county: 0.0378 },
-      alcohol: { rate: 0.0838, state: 0.046, county: 0.0378, plus_excise: true }
+      alcohol: { rate: 0.0838, state: 0.046, county: 0.0378, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from NV sales tax" },
+      restaurants: { rate: 0.0838, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://tax.nv.gov/FAQs/Sales_Tax_Information___FAQ_s/",
     verified: "2026-12"
@@ -128,7 +148,9 @@ const TAX_RULES = [
       electronics: { rate: 0.0, note: "Oregon has no sales tax", state: 0.0 },
       cosmetics: { rate: 0.0, note: "Oregon has no sales tax", state: 0.0 },
       general: { rate: 0.0, note: "Oregon has no sales tax", state: 0.0 },
-      alcohol: { rate: 0.0, note: "Oregon has no sales tax (excise included in price)", state: 0.0 }
+      alcohol: { rate: 0.0, note: "Oregon has no sales tax (excise included in price)", state: 0.0 },
+      groceries: { rate: 0.0, note: "Oregon has no sales tax" },
+      restaurants: { rate: 0.0, note: "Oregon has no sales tax" }
     },
     source: "https://www.oregon.gov/dor/programs/businesses/Pages/sales-tax.aspx",
     verified: "2026-12"
@@ -140,7 +162,9 @@ const TAX_RULES = [
       electronics: { rate: 0.089, state: 0.04, county: 0.03, city: 0.019 },
       cosmetics: { rate: 0.089, state: 0.04, county: 0.03, city: 0.019 },
       general: { rate: 0.089, state: 0.04, county: 0.03, city: 0.019 },
-      alcohol: { rate: 0.089, state: 0.04, county: 0.03, city: 0.019, plus_excise: true }
+      alcohol: { rate: 0.089, state: 0.04, county: 0.03, city: 0.019, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from GA sales tax" },
+      restaurants: { rate: 0.089, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://dor.georgia.gov/taxes/business-taxes/sales-use-tax",
     verified: "2026-12"
@@ -152,7 +176,9 @@ const TAX_RULES = [
       electronics: { rate: 0.086, state: 0.056, city: 0.03 },
       cosmetics: { rate: 0.086, state: 0.056, city: 0.03 },
       general: { rate: 0.086, state: 0.056, city: 0.03 },
-      alcohol: { rate: 0.086, state: 0.056, city: 0.03, plus_excise: true }
+      alcohol: { rate: 0.086, state: 0.056, city: 0.03, plus_excise: true },
+      groceries: { rate: 0.02, state: 0.0, city: 0.02, note: "AZ state exempts groceries; Phoenix city TPT of 2% applies" },
+      restaurants: { rate: 0.086, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://azdor.gov/transaction-privilege-tax",
     verified: "2026-12"
@@ -164,7 +190,9 @@ const TAX_RULES = [
       electronics: { rate: 0.08025, state: 0.06875, county: 0.005, special: 0.0065 },
       cosmetics: { rate: 0.08025, state: 0.06875, county: 0.005, special: 0.0065 },
       general: { rate: 0.08025, state: 0.06875, county: 0.005, special: 0.0065 },
-      alcohol: { rate: 0.08025, state: 0.06875, county: 0.005, special: 0.0065, plus_excise: true }
+      alcohol: { rate: 0.08025, state: 0.06875, county: 0.005, special: 0.0065, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from MN sales tax" },
+      restaurants: { rate: 0.08025, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://www.revenue.state.mn.us/sales-tax-rate-guide",
     verified: "2026-12"
@@ -176,7 +204,9 @@ const TAX_RULES = [
       electronics: { rate: 0.06, state: 0.06 },
       cosmetics: { rate: 0.06, state: 0.06 },
       general: { rate: 0.06, state: 0.06 },
-      alcohol: { rate: 0.1, state: 0.1, note: "DC alcohol rate is 10%" }
+      alcohol: { rate: 0.1, state: 0.1, note: "DC alcohol rate is 10%" },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from DC sales tax" },
+      restaurants: { rate: 0.1, note: "Restaurant meals taxed at 10%" }
     },
     source: "https://otr.cfo.dc.gov/page/sales-and-use-tax",
     verified: "2026-12"
@@ -188,7 +218,9 @@ const TAX_RULES = [
       electronics: { rate: 0.08625, state: 0.0725, county: 0.01, special: 0.00375 },
       cosmetics: { rate: 0.08625, state: 0.0725, county: 0.01, special: 0.00375 },
       general: { rate: 0.08625, state: 0.0725, county: 0.01, special: 0.00375 },
-      alcohol: { rate: 0.08625, state: 0.0725, county: 0.01, special: 0.00375, plus_excise: true }
+      alcohol: { rate: 0.08625, state: 0.0725, county: 0.01, special: 0.00375, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from CA sales tax" },
+      restaurants: { rate: 0.08625, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://www.cdtfa.ca.gov/taxes-and-fees/rates.aspx",
     verified: "2026-12"
@@ -200,7 +232,9 @@ const TAX_RULES = [
       electronics: { rate: 0.045, state: 0.04, county: 0.005 },
       cosmetics: { rate: 0.045, state: 0.04, county: 0.005 },
       general: { rate: 0.045, state: 0.04, county: 0.005 },
-      alcohol: { rate: 0.045, state: 0.04, county: 0.005, plus_excise: true }
+      alcohol: { rate: 0.045, state: 0.04, county: 0.005, plus_excise: true },
+      groceries: { rate: 0.045, state: 0.04, county: 0.005, note: "Hawaii GET applies to groceries at 4.5%" },
+      restaurants: { rate: 0.045, note: "Restaurant meals subject to GET at 4.5%" }
     },
     source: "https://tax.hawaii.gov/geninfo/taxrates/",
     verified: "2026-12"
@@ -212,7 +246,9 @@ const TAX_RULES = [
       electronics: { rate: 0.0975, state: 0.07, county: 0.0275 },
       cosmetics: { rate: 0.0975, state: 0.07, county: 0.0275 },
       general: { rate: 0.0975, state: 0.07, county: 0.0275 },
-      alcohol: { rate: 0.0975, state: 0.07, county: 0.0275, plus_excise: true }
+      alcohol: { rate: 0.0975, state: 0.07, county: 0.0275, plus_excise: true },
+      groceries: { rate: 0.0675, state: 0.04, county: 0.0275, note: "TN groceries taxed at reduced 4% state rate + 2.75% county" },
+      restaurants: { rate: 0.0975, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://www.tn.gov/revenue/taxes/sales-and-use-tax.html",
     verified: "2026-12"
@@ -224,7 +260,9 @@ const TAX_RULES = [
       electronics: { rate: 0.0945, state: 0.0445, county: 0.05 },
       cosmetics: { rate: 0.0945, state: 0.0445, county: 0.05 },
       general: { rate: 0.0945, state: 0.0445, county: 0.05 },
-      alcohol: { rate: 0.0945, state: 0.0445, county: 0.05, plus_excise: true }
+      alcohol: { rate: 0.0945, state: 0.0445, county: 0.05, plus_excise: true },
+      groceries: { rate: 0.0945, state: 0.0445, county: 0.05, note: "LA taxes groceries at full rate (state 4.45% + Orleans Parish 5%)" },
+      restaurants: { rate: 0.0945, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://revenue.louisiana.gov/SalesTax",
     verified: "2026-12"
@@ -236,7 +274,9 @@ const TAX_RULES = [
       electronics: { rate: 0.07, state: 0.06, county: 0.01 },
       cosmetics:   { rate: 0.07, state: 0.06, county: 0.01 },
       general:     { rate: 0.07, state: 0.06, county: 0.01 },
-      alcohol:     { rate: 0.07, state: 0.06, county: 0.01, plus_excise: true }
+      alcohol:     { rate: 0.07, state: 0.06, county: 0.01, plus_excise: true },
+      groceries:   { rate: 0.0, note: "Groceries exempt from FL sales tax" },
+      restaurants: { rate: 0.07, note: "Restaurant meals taxed at full rate (6% state + 1% county)" }
     },
     source: "https://floridarevenue.com/taxes/taxesfees/Pages/sales_tax.aspx",
     verified: "2026-12"
@@ -248,7 +288,9 @@ const TAX_RULES = [
       electronics: { rate: 0.08, state: 0.06, city: 0.02 },
       cosmetics: { rate: 0.08, state: 0.06, city: 0.02 },
       general: { rate: 0.08, state: 0.06, city: 0.02 },
-      alcohol: { rate: 0.08, state: 0.06, city: 0.02, plus_excise: true }
+      alcohol: { rate: 0.08, state: 0.06, city: 0.02, plus_excise: true },
+      groceries: { rate: 0.0, note: "Unprepared groceries exempt from PA sales tax" },
+      restaurants: { rate: 0.08, note: "Restaurant meals taxed at full rate" }
     },
     source: "https://www.revenue.pa.gov/TaxTypes/SUT/Pages/default.aspx",
     verified: "2026-12"

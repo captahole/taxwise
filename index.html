@@ -61,7 +61,7 @@
     color: var(--muted); font-size: 12px; padding: 5px 10px; cursor: pointer; }
   .preset-btn:hover, .preset-btn.active { border-color: var(--accent); color: var(--accent); }
 
-  .category-grid { display: grid; grid-template-columns: repeat(5,1fr); gap: 6px; margin-top: 4px; }
+  .category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: 4px; }
   .cat-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
     color: var(--muted); font-size: 11px; padding: 8px 4px; cursor: pointer; text-align: center;
     display: flex; flex-direction: column; align-items: center; gap: 3px; }
@@ -223,6 +223,8 @@
         <button class="cat-btn"        data-val="cosmetics"   onclick="selectCat(this)"><span class="cat-icon">&#128132;</span>Beauty</button>
         <button class="cat-btn"        data-val="general"     onclick="selectCat(this)"><span class="cat-icon">&#128717;</span>General</button>
         <button class="cat-btn"        data-val="alcohol"     onclick="selectCat(this)"><span class="cat-icon">&#127863;</span>Alcohol</button>
+        <button class="cat-btn"        data-val="groceries"   onclick="selectCat(this)"><span class="cat-icon">&#128722;</span>Groceries</button>
+        <button class="cat-btn"        data-val="restaurants" onclick="selectCat(this)"><span class="cat-icon">&#127869;</span>Restaurants</button>
       </div>
       <input type="hidden" id="category" value="clothing">
 
@@ -346,7 +348,9 @@
     electronics: ['electronics','laptop','phone','computer','tablet','camera','headphones','tv','watch','gadget'],
     cosmetics:   ['cosmetics','beauty','perfume','makeup','skincare','lotion','fragrance','cologne','cream'],
     general:     ['general','merchandise','gift','toy','book','bag','luggage','furniture','home'],
-    alcohol:     ['alcohol','wine','beer','spirits','whiskey','vodka','champagne','liquor','bourbon']
+    alcohol:     ['alcohol','wine','beer','spirits','whiskey','vodka','champagne','liquor','bourbon'],
+    groceries:   ['groceries','grocery','food','supermarket','produce','snacks','packaged','store'],
+    restaurants: ['restaurants','restaurant','food','dining','meal','takeout','prepared','lunch','dinner','breakfast','cafe']
   };
   function selectCat(btn) {
     document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); });
@@ -498,7 +502,8 @@
     sec.style.display = 'block';
     list.innerHTML = '';
     var catLabels = { clothing:'Clothing', electronics:'Electronics',
-      cosmetics:'Beauty', general:'General', alcohol:'Alcohol' };
+      cosmetics:'Beauty', general:'General', alcohol:'Alcohol',
+      groceries:'Groceries', restaurants:'Restaurants' };
     recent.forEach(function(r) {
       var home = getCityByCode(r.homeCode);
       var cur  = getCityByCode(r.currentCode);
