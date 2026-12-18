@@ -390,8 +390,39 @@ function checkHolidays(cityCode, category, date) {
   );
 }
 
-function getCityByCode(code) {
-  return TAX_RULES.find(c => c.code === code || c.city.toLowerCase() === code.toLowerCase());
+function getCityByCode(query) {
+  if (!query) return undefined;
+  const q = query.trim().toUpperCase();
+  // Exact airport code match first
+  const byCode = TAX_RULES.find(c => c.code === q);
+  if (byCode) return byCode;
+  // Exact city name match (case-insensitive)
+  const qLower = query.trim().toLowerCase();
+  const byExactCity = TAX_RULES.find(c => c.city.toLowerCase() === qLower);
+  if (byExactCity) return byExactCity;
+  // Partial city name match (starts-with)
+  return TAX_RULES.find(c => c.city.toLowerCase().startsWith(qLower));
+}
+
+/**
+ * Search TAX_RULES by airport code or city name fragment.
+ * Returns array of matches sorted: exact code > exact city > starts-with > contains.
+ */
+function searchCities(query) {
+  if (!query || !query.trim()) return [];
+  const q = query.trim().toLowerCase();
+  const exact = [], startsWith = [], contains = [];
+  for (const c of TAX_RULES) {
+    const codeMatch  = c.code.toLowerCase() === q;
+    const cityExact  = c.city.toLowerCase() === q;
+    const cityStarts = c.city.toLowerCase().startsWith(q);
+    const cityContains = c.city.toLowerCase().includes(q);
+    const stateMatch = c.state.toLowerCase() === q;
+    if (codeMatch || cityExact) { exact.push(c); }
+    else if (cityStarts || stateMatch) { startsWith.push(c); }
+    else if (cityContains) { contains.push(c); }
+  }
+  return [...exact, ...startsWith, ...contains];
 }
 
 function compareTrip(homeCode, currentCode, upcomingCodes, category, price) {

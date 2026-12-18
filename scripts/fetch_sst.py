@@ -81,6 +81,7 @@ def _safe_float(val):
         return 0.0
 
 
+def fetch_sst_rates():
     """Download SST rate ZIP and parse the rate CSV."""
     print("Downloading SST rate file...")
     try:
@@ -112,6 +113,8 @@ def _safe_float(val):
                 print(f"ERROR: SST CSV missing expected columns: {missing}")
                 print(f"  Found columns: {list(first_row.keys())}")
                 return {}
+            # Re-include first_row (consumed by next()) then iterate the rest
+            all_rows = [first_row] + list(reader)
             # Build a ZIP -> combined rate lookup
             zip_rates = {}
             for row in all_rows:

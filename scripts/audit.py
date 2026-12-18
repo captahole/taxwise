@@ -100,11 +100,11 @@ def build_pr_body(findings, run_date):
             safe_city   = html.escape(str(f['city']))
             safe_state  = html.escape(str(f['state']))
             safe_code   = html.escape(str(f['code']))
-            safe_source = html.escape(str(f['source']))
+            raw_source  = str(f['source'])  # URLs must not be HTML-escaped in markdown links
             lines.append(
                 f"| {safe_code} | {safe_city}, {safe_state} "
                 f"| {f['old_rate']*100:.3f}% | {f['new_rate']*100:.3f}% "
-                f"| {f['diff']*100:.3f}% | [source]({safe_source}) |"
+                f"| {f['diff']*100:.3f}% | [source]({raw_source}) |"
             )
         lines.append("")
 
@@ -116,10 +116,10 @@ def build_pr_body(findings, run_date):
             safe_city   = html.escape(str(f['city']))
             safe_state  = html.escape(str(f['state']))
             safe_code   = html.escape(str(f['code']))
-            safe_source = html.escape(str(f['source']))
+            raw_source  = str(f['source'])  # URLs must not be HTML-escaped in markdown links
             lines.append(
                 f"| {safe_code} | {safe_city}, {safe_state} "
-                f"| {f['new_rate']*100:.3f}% | [source]({safe_source}) |"
+                f"| {f['new_rate']*100:.3f}% | [source]({raw_source}) |"
             )
         lines.append("")
 

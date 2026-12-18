@@ -14,223 +14,280 @@
     --green: #00d4aa; --yellow: #f5c842; --radius: 14px;
   }
   [data-theme="light"] {
-    --bg: #f4f4f8; --surface: #ffffff; --surface2: #f0f0f5;
+    --bg: #f4f4f8; --surface: #ffffff; --surface2: #ebebf2;
     --border: #dddde8; --text: #111118; --muted: #666677;
-    --surface-sticky: rgba(244,244,248,0.92);
+    --surface-sticky: rgba(244,244,248,0.95);
   }
-  [data-theme="dark"] { --surface-sticky: rgba(15,15,19,0.92); }
+  [data-theme="dark"] { --surface-sticky: rgba(15,15,19,0.95); }
 
   body { background: var(--bg); color: var(--text);
     font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', sans-serif;
-    min-height: 100vh; padding-bottom: 100px; }
+    min-height: 100vh; padding-bottom: 80px; }
 
-  header { padding: 16px 20px 0; display: flex; align-items: center; justify-content: center; position: relative; }
-  header h1 { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
-  header p { color: var(--muted); font-size: 13px; margin-top: 2px; text-align:center; }
-  .header-inner { text-align: center; }
-  .theme-btn { position: absolute; right: 0; background: none; border: 1px solid var(--border);
-    border-radius: 10px; color: var(--text); font-size: 16px; padding: 6px 10px; cursor: pointer; }
+  /* ── Header ── */
+  header {
+    padding: 18px 20px 14px;
+    display: flex; align-items: center; justify-content: space-between;
+    max-width: 480px; margin: 0 auto;
+  }
+  .logo { display: flex; align-items: center; gap: 8px; }
+  .logo-icon { font-size: 24px; }
+  .logo-text { font-size: 20px; font-weight: 700; letter-spacing: -0.5px; }
+  .logo-sub { font-size: 12px; color: var(--muted); }
+  .theme-btn { background: none; border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-size: 16px;
+    padding: 6px 10px; cursor: pointer; flex-shrink: 0; }
 
+  /* ── Layout ── */
   .container { max-width: 480px; margin: 0 auto; padding: 0 16px; }
 
+  /* ── Step pills ── */
+  .steps { display: flex; gap: 6px; margin-bottom: 16px; }
+  .step-pill {
+    flex: 1; text-align: center; font-size: 11px; font-weight: 600;
+    padding: 6px 4px; border-radius: 20px; border: 1px solid var(--border);
+    color: var(--muted); background: var(--surface); transition: all .2s;
+  }
+  .step-pill.done { border-color: var(--accent2); color: var(--accent2); }
+  .step-pill.active { border-color: var(--accent); color: var(--accent); background: var(--surface); }
+
+  /* ── Card ── */
   .card { background: var(--surface); border: 1px solid var(--border);
-    border-radius: var(--radius); padding: 16px; margin-top: 16px; }
-  .card-title { font-size: 11px; font-weight: 600; text-transform: uppercase;
-    letter-spacing: 0.8px; color: var(--muted); margin-bottom: 12px; }
+    border-radius: var(--radius); padding: 20px; margin-bottom: 12px; }
+  .section-label {
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.9px; color: var(--muted); margin-bottom: 14px;
+  }
 
-  label { display: block; font-size: 13px; color: var(--muted); margin-bottom: 5px; margin-top: 12px; }
-  label:first-of-type { margin-top: 0; }
+  /* ── Field rows ── */
+  .field { margin-bottom: 14px; }
+  .field:last-child { margin-bottom: 0; }
+  .field-label { font-size: 12px; color: var(--muted); margin-bottom: 5px; }
 
-  select, input[type="number"], input[type="text"] {
+  /* ── Inputs ── */
+  input[type="number"], input[type="text"] {
     width: 100%; background: var(--surface2); border: 1px solid var(--border);
     border-radius: 10px; color: var(--text); font-size: 15px; padding: 11px 14px;
-    appearance: none; -webkit-appearance: none; outline: none; font-family: inherit; }
-  select:focus, input:focus { border-color: var(--accent); }
+    appearance: none; outline: none; font-family: inherit;
+  }
+  input:focus { border-color: var(--accent); }
 
-  .select-wrap { position: relative; }
-  .select-wrap::after { content: '\25BE'; position: absolute; right: 14px; top: 50%;
-    transform: translateY(-50%); color: var(--muted); pointer-events: none; font-size: 13px; }
+  /* ── Autocomplete ── */
+  .ac-wrap { position: relative; }
+  .ac-input { width: 100%; background: var(--surface2); border: 1px solid var(--border);
+    border-radius: 10px; color: var(--text); font-size: 15px; padding: 11px 40px 11px 14px;
+    outline: none; font-family: inherit; }
+  .ac-input:focus { border-color: var(--accent); }
+  .ac-input.has-value { border-color: var(--accent2); }
+  .ac-clear { position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+    background: none; border: none; color: var(--muted); font-size: 16px; cursor: pointer;
+    display: none; padding: 2px 4px; line-height: 1; }
+  .ac-input.has-value ~ .ac-clear { display: block; }
+  .ac-dropdown { position: absolute; top: calc(100% + 4px); left: 0; right: 0; z-index: 300;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.4);
+    display: none; max-height: 220px; overflow-y: auto; }
+  .ac-dropdown.open { display: block; }
+  .ac-item { padding: 10px 14px; cursor: pointer; font-size: 14px;
+    display: flex; justify-content: space-between; align-items: center; }
+  .ac-item:hover, .ac-item.focused { background: var(--surface2); }
+  .ac-item-left { font-weight: 500; }
+  .ac-item-right { font-size: 11px; color: var(--muted); margin-left: 8px; white-space: nowrap; }
+  .ac-empty { padding: 10px 14px; font-size: 13px; color: var(--muted); }
 
-  .price-wrap { position: relative; }
-  .price-wrap::before { content: '$'; position: absolute; left: 14px; top: 50%;
-    transform: translateY(-50%); color: var(--muted); font-size: 15px; }
-  .price-wrap input { padding-left: 26px; }
-
-  .price-presets { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
-  .preset-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
-    color: var(--muted); font-size: 12px; padding: 5px 10px; cursor: pointer; }
-  .preset-btn:hover, .preset-btn.active { border-color: var(--accent); color: var(--accent); }
-
-  .category-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; margin-top: 4px; }
-  .cat-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
-    color: var(--muted); font-size: 11px; padding: 8px 4px; cursor: pointer; text-align: center;
-    display: flex; flex-direction: column; align-items: center; gap: 3px; }
-  .cat-btn .cat-icon { font-size: 20px; }
-  .cat-btn.active { border-color: var(--accent); color: var(--accent); background: var(--surface); }
-
-  .cat-search { margin-bottom: 10px; }
-
-  .row-flex { display: flex; gap: 8px; align-items: center; }
-  .row-flex .select-wrap { flex: 1; }
-  .trip-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
-  .trip-row .select-wrap { flex: 1; }
-
-  .add-city { background: none; border: 1px dashed var(--border); border-radius: 10px;
-    color: var(--muted); font-size: 13px; padding: 10px; width: 100%; cursor: pointer; margin-top: 4px; }
-  .add-city:hover { border-color: var(--accent); color: var(--accent); }
-
-  .remove-btn { background: none; border: none; color: var(--muted); font-size: 18px;
-    cursor: pointer; padding: 4px 6px; line-height: 1; flex-shrink: 0; }
-  .remove-btn:hover { color: var(--danger); }
-
+  /* ── City row with geo button ── */
+  .city-field-row { display: flex; gap: 8px; align-items: flex-start; }
+  .city-field-row .ac-wrap { flex: 1; }
   .geo-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
-    color: var(--text); font-size: 18px; padding: 10px 13px; cursor: pointer; flex-shrink: 0; line-height: 1; }
+    color: var(--text); font-size: 18px; padding: 11px 13px; cursor: pointer;
+    flex-shrink: 0; line-height: 1; }
   .geo-btn:hover { border-color: var(--accent); }
   .geo-btn:disabled { opacity: 0.4; cursor: default; }
 
-  .hint { font-size: 11px; color: var(--muted); margin-top: 5px; }
+  /* ── Upcoming cities ── */
+  .upcoming-row { display: flex; gap: 8px; align-items: flex-start; margin-bottom: 8px; }
+  .upcoming-row .ac-wrap { flex: 1; }
+  .remove-btn { background: none; border: none; color: var(--muted);
+    font-size: 20px; cursor: pointer; padding: 8px 4px; line-height: 1; flex-shrink: 0; }
+  .remove-btn:hover { color: var(--danger); }
+  .add-stop { background: none; border: 1px dashed var(--border); border-radius: 10px;
+    color: var(--muted); font-size: 13px; padding: 10px; width: 100%;
+    cursor: pointer; margin-top: 4px; }
+  .add-stop:hover { border-color: var(--accent); color: var(--accent); }
 
-  .cta { background: var(--accent); border: none; border-radius: 12px; color: #fff;
-    font-size: 16px; font-weight: 600; padding: 15px; width: 100%; cursor: pointer;
-    margin-top: 20px; letter-spacing: -0.2px; }
-  .cta:active { opacity: 0.85; }
+  /* ── Category grid ── */
+  .cat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 6px; }
+  .cat-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 10px;
+    color: var(--muted); font-size: 11px; padding: 10px 4px; cursor: pointer; text-align: center;
+    display: flex; flex-direction: column; align-items: center; gap: 4px; transition: all .15s; }
+  .cat-btn .cat-icon { font-size: 22px; }
+  .cat-btn.active { border-color: var(--accent); color: var(--accent); background: var(--surface); }
 
-  /* Recent comparisons */
-  .recent-card { margin-top: 16px; }
-  .recent-item { display: flex; align-items: center; justify-content: space-between;
-    padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
-  .recent-item:last-child { border-bottom: none; padding-bottom: 0; }
-  .recent-item:hover .recent-label { color: var(--accent); }
-  .recent-label { font-size: 13px; font-weight: 500; }
-  .recent-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .recent-arrow { color: var(--muted); font-size: 14px; }
+  /* ── Price ── */
+  .price-wrap { position: relative; }
+  .price-wrap::before { content: '$'; position: absolute; left: 14px; top: 50%;
+    transform: translateY(-50%); color: var(--muted); font-size: 15px; pointer-events: none; }
+  .price-wrap input { padding-left: 26px; }
+  .price-presets { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .preset-btn { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--muted); font-size: 12px; padding: 6px 11px; cursor: pointer; }
+  .preset-btn:hover, .preset-btn.active { border-color: var(--accent); color: var(--accent); }
 
-  /* Results — always visible below form */
-  #results { display: block; padding-bottom: 20px; }
-  #results-placeholder { text-align: center; padding: 32px 16px; color: var(--muted); font-size: 14px; }
-  #results-placeholder .ph-icon { font-size: 40px; margin-bottom: 10px; }
+  /* ── Results placeholder ── */
+  #results-placeholder { text-align: center; padding: 36px 16px; color: var(--muted); font-size: 14px; }
+  #results-placeholder .ph-icon { font-size: 44px; margin-bottom: 10px; }
+  #results-placeholder .ph-steps { margin-top: 10px; font-size: 12px; line-height: 2; }
+  #results-placeholder .ph-step { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  #results-placeholder .ph-step.done { color: var(--green); }
 
-  /* Sticky bottom bar */
-  .sticky-bar { position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
-    background: var(--surface-sticky); backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px); border-top: 1px solid var(--border);
-    padding: 12px 16px; display: none; }
-  .sticky-bar-inner { max-width: 480px; margin: 0 auto; display: flex; gap: 8px; justify-content: flex-end; }
-  .sticky-back { flex: 1; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; color: var(--text); font-size: 15px; font-weight: 600;
-    padding: 13px; cursor: pointer; }
-  .sticky-share { background: var(--accent); border: none; border-radius: 12px;
-    color: #fff; font-size: 15px; font-weight: 600; padding: 13px 18px; cursor: pointer; }
-
-  /* Zero tax callout */
-  .zero-tax-callout { background: linear-gradient(135deg, #0d2e27, #0a2420);
-    border: 1px solid var(--green); border-radius: 12px; padding: 12px 14px;
-    margin-top: 12px; font-size: 13px; color: var(--green); font-weight: 600; }
-
-  .holiday-banner { background: linear-gradient(135deg, #2a1f00, #1f1700);
-    border: 1px solid var(--yellow); border-radius: 12px; padding: 12px 14px;
-    margin-top: 12px; font-size: 12px; line-height: 1.6; }
-  .holiday-banner strong { color: var(--yellow); display: block; margin-bottom: 3px; font-size: 13px; }
-
-  .verdict { border-radius: var(--radius); padding: 18px; margin-top: 16px; text-align: center; }
+  /* ── Verdict ── */
+  .verdict { border-radius: var(--radius); padding: 20px 18px; margin-bottom: 10px; text-align: center; }
   .verdict.best { background: linear-gradient(135deg, #0d2e27, #0a2420); border: 1px solid var(--green); }
   .verdict.neutral { background: var(--surface); border: 1px solid var(--border); }
-  .verdict-label { font-size: 11px; font-weight: 600; text-transform: uppercase;
+  .verdict-label { font-size: 11px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.8px; color: var(--green); margin-bottom: 6px; }
   .verdict.neutral .verdict-label { color: var(--yellow); }
-  .verdict-city { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
-  .verdict-savings { font-size: 15px; color: var(--green); margin-top: 4px; font-weight: 500; }
+  .verdict-city { font-size: 28px; font-weight: 700; letter-spacing: -0.5px; }
+  .verdict-savings { font-size: 15px; color: var(--green); margin-top: 6px; font-weight: 500; }
   .verdict.neutral .verdict-savings { color: var(--yellow); }
 
-  /* Confidence badge */
-  .conf-high { color: var(--green); }
-  .conf-med  { color: var(--yellow); }
-  .conf-low  { color: var(--danger); }
+  /* ── City result rows ── */
+  .result-row { background: var(--surface); border: 1px solid var(--border);
+    border-radius: 12px; padding: 14px 16px; margin-bottom: 8px; }
+  .result-row.winner { border-color: var(--green); background: rgba(13,46,39,0.2); }
+  .result-row.home-row { background: var(--surface2); opacity: 0.72; }
+  .result-header { display: flex; justify-content: space-between; align-items: center; }
+  .result-name { font-size: 16px; font-weight: 600; }
+  .result-tax { font-size: 16px; font-weight: 700; }
+  .result-tax.zero { color: var(--green); }
+  .result-tax.low  { color: var(--accent2); }
+  .result-savings { font-size: 12px; margin-top: 4px; }
+  .result-detail { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.6; }
 
-  .city-row { background: var(--surface); border: 1px solid var(--border);
-    border-radius: 12px; padding: 14px; margin-top: 10px; }
-  .city-row.winner { border-color: var(--green); background: rgba(13,46,39,0.2); }
-  .home-row { background: var(--surface2); border: 1px solid var(--border);
-    border-radius: 12px; padding: 14px; margin-top: 10px; opacity: 0.75; }
-
-  .city-row-header { display: flex; justify-content: space-between; align-items: center; }
-  .city-name { font-size: 16px; font-weight: 600; }
-  .city-tax { font-size: 16px; font-weight: 600; }
-  .city-tax.zero { color: var(--green); }
-  .city-tax.low  { color: var(--accent2); }
-  .city-detail { font-size: 12px; color: var(--muted); margin-top: 6px; line-height: 1.5; }
-
+  /* ── Badges ── */
   .badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase;
     letter-spacing: 0.5px; padding: 2px 7px; border-radius: 20px; margin-left: 6px; vertical-align: middle; }
   .badge-best    { background: var(--green);  color: #000; }
   .badge-home    { background: var(--border); color: var(--muted); }
   .badge-holiday { background: var(--yellow); color: #000; }
 
-  .source-link { display: block; font-size: 11px; color: var(--accent); margin-top: 6px;
-    text-decoration: none; word-break: break-all; }
+  /* ── Confidence ── */
+  .conf-high { color: var(--green); }
+  .conf-med  { color: var(--yellow); }
+  .conf-low  { color: var(--danger); }
 
-  .report-btn { background: none; border: 1px solid var(--border); border-radius: 10px;
-    color: var(--muted); font-size: 12px; padding: 10px 14px; cursor: pointer; width: 100%; margin-top: 12px; }
-  .report-btn:hover { border-color: var(--danger); color: var(--danger); }
+  /* ── Source link ── */
+  .source-link { display: inline-block; font-size: 11px; color: var(--accent);
+    margin-top: 4px; text-decoration: none; }
+
+  /* ── Callouts ── */
+  .zero-callout { background: linear-gradient(135deg,#0d2e27,#0a2420);
+    border: 1px solid var(--green); border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 10px; font-size: 13px; color: var(--green); font-weight: 600; }
+  .holiday-banner { background: linear-gradient(135deg,#2a1f00,#1f1700);
+    border: 1px solid var(--yellow); border-radius: 12px; padding: 12px 14px;
+    margin-bottom: 10px; font-size: 12px; line-height: 1.6; }
+  .holiday-banner strong { color: var(--yellow); display: block; margin-bottom: 2px; font-size: 13px; }
+
+  /* ── Recent comparisons ── */
+  .recent-item { display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .recent-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .recent-item:hover .recent-label { color: var(--accent); }
+  .recent-label { font-size: 13px; font-weight: 500; }
+  .recent-meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .recent-arrow { color: var(--muted); }
+
+  /* ── Footer actions ── */
+  .result-actions { display: flex; gap: 8px; margin-top: 4px; margin-bottom: 12px; }
+  .btn-share { flex: 1; background: var(--accent); border: none; border-radius: 12px;
+    color: #fff; font-size: 15px; font-weight: 600; padding: 13px; cursor: pointer; }
+  .btn-report { background: none; border: 1px solid var(--border); border-radius: 12px;
+    color: var(--muted); font-size: 13px; padding: 13px 16px; cursor: pointer; }
+  .btn-report:hover { border-color: var(--danger); color: var(--danger); }
 
   .disclaimer { font-size: 11px; color: var(--muted); text-align: center;
-    margin-top: 16px; line-height: 1.6; padding: 0 8px; }
+    margin-bottom: 16px; line-height: 1.6; padding: 0 8px; }
 
-  /* Toast */
-  .toast { position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
+  /* ── Toast ── */
+  .toast { position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
     background: var(--surface); border: 1px solid var(--border); border-radius: 10px;
-    padding: 10px 18px; font-size: 13px; opacity: 0; transition: all 0.25s; pointer-events: none;
-    white-space: nowrap; z-index: 200; }
+    padding: 10px 18px; font-size: 13px; opacity: 0; transition: all 0.25s;
+    pointer-events: none; white-space: nowrap; z-index: 200; }
   .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
-
-  /* Swipe hint */
-  @media (max-width: 480px) {
-    #results { touch-action: pan-y; }
-  }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="container" style="width:100%;max-width:480px;">
-    <div style="display:flex;align-items:center;justify-content:center;position:relative;padding:0;">
-      <div class="header-inner">
-        <h1>&#9992;&#65039; TaxWise</h1>
-        <p>Know where on your trip to buy it.</p>
-      </div>
-      <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle light/dark">&#9790;</button>
+  <div class="logo">
+    <span class="logo-icon">✈️</span>
+    <div>
+      <div class="logo-text">TaxWise</div>
+      <div class="logo-sub">Buy it where it&apos;s cheaper</div>
     </div>
   </div>
+  <button class="theme-btn" id="theme-btn" onclick="toggleTheme()" title="Toggle light/dark">🌙</button>
 </header>
 
 <div class="container">
 
-  <div id="form-section">
+  <!-- Step 1: Cities -->
+  <div class="card" id="card-cities">
+    <div class="section-label">Your Trip</div>
 
-    <div class="card">
-      <div class="card-title">Your Home City</div>
-      <div class="select-wrap">
-        <select id="home-city"><option value="">Select home city&hellip;</option></select>
+    <div class="field">
+      <div class="field-label">Home city</div>
+      <div class="ac-wrap">
+        <input type="text" class="ac-input" id="home-city-input" placeholder="City or airport code…" autocomplete="off" spellcheck="false">
+        <button class="ac-clear" id="home-city-clear" onclick="acHome.clear()">✕</button>
+        <input type="hidden" id="home-city">
+        <div class="ac-dropdown" id="home-city-dropdown"></div>
       </div>
     </div>
 
-    <div class="card">
-      <div class="card-title">What Are You Buying?</div>
-      <input type="text" class="cat-search" id="cat-search" placeholder="Type to filter: shoes, laptop, perfume&hellip;" oninput="filterCategory(this.value)">
-      <div class="category-grid" id="cat-grid">
-        <button class="cat-btn active" data-val="clothing"    onclick="selectCat(this)"><span class="cat-icon">&#128085;</span>Clothing</button>
-        <button class="cat-btn"        data-val="electronics" onclick="selectCat(this)"><span class="cat-icon">&#128187;</span>Electronics</button>
-        <button class="cat-btn"        data-val="cosmetics"   onclick="selectCat(this)"><span class="cat-icon">&#128132;</span>Beauty</button>
-        <button class="cat-btn"        data-val="general"     onclick="selectCat(this)"><span class="cat-icon">&#128717;</span>General</button>
-        <button class="cat-btn"        data-val="alcohol"     onclick="selectCat(this)"><span class="cat-icon">&#127863;</span>Alcohol</button>
-        <button class="cat-btn"        data-val="groceries"   onclick="selectCat(this)"><span class="cat-icon">&#128722;</span>Groceries</button>
-        <button class="cat-btn"        data-val="restaurants" onclick="selectCat(this)"><span class="cat-icon">&#127869;</span>Restaurants</button>
+    <div class="field">
+      <div class="field-label">Where you are now</div>
+      <div class="city-field-row">
+        <div class="ac-wrap">
+          <input type="text" class="ac-input" id="current-city-input" placeholder="City or airport code…" autocomplete="off" spellcheck="false">
+          <button class="ac-clear" id="current-city-clear" onclick="acCurrent.clear()">✕</button>
+          <input type="hidden" id="current-city">
+          <div class="ac-dropdown" id="current-city-dropdown"></div>
+        </div>
+        <button class="geo-btn" id="geo-btn" onclick="detectLocation()" title="Use my location">📍</button>
+      </div>
+    </div>
+
+    <div class="field">
+      <div class="field-label">Upcoming stops <span style="color:var(--muted);font-weight:400">(optional)</span></div>
+      <div id="upcoming-list"></div>
+      <button class="add-stop" id="add-city-btn" onclick="addUpcomingCity()">+ Add a stop</button>
+    </div>
+  </div>
+
+  <!-- Step 2: What + Price -->
+  <div class="card" id="card-item">
+    <div class="section-label">What &amp; How Much</div>
+
+    <div class="field">
+      <div class="field-label">Category</div>
+      <div class="cat-grid" id="cat-grid">
+        <button class="cat-btn active" data-val="clothing"    onclick="selectCat(this)"><span class="cat-icon">👗</span>Clothing</button>
+        <button class="cat-btn"        data-val="electronics" onclick="selectCat(this)"><span class="cat-icon">💻</span>Electronics</button>
+        <button class="cat-btn"        data-val="cosmetics"   onclick="selectCat(this)"><span class="cat-icon">💄</span>Beauty</button>
+        <button class="cat-btn"        data-val="general"     onclick="selectCat(this)"><span class="cat-icon">🛍️</span>General</button>
+        <button class="cat-btn"        data-val="alcohol"     onclick="selectCat(this)"><span class="cat-icon">🍷</span>Alcohol</button>
+        <button class="cat-btn"        data-val="groceries"   onclick="selectCat(this)"><span class="cat-icon">🛒</span>Groceries</button>
+        <button class="cat-btn"        data-val="restaurants" onclick="selectCat(this)"><span class="cat-icon">🍽️</span>Dining</button>
       </div>
       <input type="hidden" id="category" value="clothing">
+    </div>
 
-      <label>Approximate Price</label>
+    <div class="field">
+      <div class="field-label">Price</div>
       <div class="price-wrap">
-        <input type="number" id="price" placeholder="0.00" min="1" step="0.01" inputmode="decimal" oninput="syncPreset()">
+        <input type="number" id="price" placeholder="0.00" min="1" step="0.01" inputmode="decimal" oninput="onPriceInput()">
       </div>
       <div class="price-presets">
         <button class="preset-btn" onclick="setPrice(50)">$50</button>
@@ -240,149 +297,196 @@
         <button class="preset-btn" onclick="setPrice(1000)">$1,000</button>
       </div>
     </div>
-
-    <div class="card">
-      <div class="card-title">Your Trip</div>
-      <label>Paste a trip string (optional)</label>
-      <input type="text" id="trip-input" placeholder="LAX &#8594; BOS &#8594; MCO &#8594; JFK">
-      <p class="hint">Airport codes separated by &#8594;, -&gt;, or commas. Then tap Parse.</p>
-      <button class="add-city" style="margin-top:8px;" onclick="parseTrip()">Parse trip</button>
-
-      <label style="margin-top:14px;">Current City</label>
-      <div class="row-flex">
-        <div class="select-wrap">
-          <select id="current-city"><option value="">Select current city&hellip;</option></select>
-        </div>
-        <button class="geo-btn" id="geo-btn" onclick="detectLocation()" title="Detect my location">&#128205;</button>
-      </div>
-
-      <label style="margin-top:14px;">Upcoming Cities (optional)</label>
-      <div id="upcoming-list"></div>
-      <button class="add-city" id="add-city-btn" onclick="addUpcomingCity()">+ Add city</button>
-    </div>
-
-    <div id="recent-section" style="display:none;">
-      <div class="card recent-card">
-        <div class="card-title">Recent Comparisons</div>
-        <div id="recent-list"></div>
-      </div>
-    </div>
-
   </div>
 
+  <!-- Recent comparisons -->
+  <div id="recent-section" style="display:none;">
+    <div class="card">
+      <div class="section-label">Recent</div>
+      <div id="recent-list"></div>
+    </div>
+  </div>
+
+  <!-- Results -->
   <div id="results">
     <div id="results-placeholder">
-      <div class="ph-icon">&#9992;&#65039;</div>
-      <div>Select home city, current city, and a price to see your savings.</div>
+      <div class="ph-icon">✈️</div>
+      <div>Fill in your trip details above to see where to buy.</div>
+      <div class="ph-steps" id="ph-steps"></div>
     </div>
     <div id="results-content" style="display:none;">
-      <div id="zero-tax-callout"></div>
+      <div id="zero-callout"></div>
       <div id="holiday-banners"></div>
       <div id="verdict-box"></div>
       <div id="city-list"></div>
-      <button class="report-btn" onclick="reportOutdated()">&#9873; Report an outdated rule</button>
-      <p class="disclaimer">
-        Estimated savings only &mdash; not guaranteed. Tax rules change.<br>
-        Always verify with the official source before a major purchase.
-      </p>
+      <div class="result-actions">
+        <button class="btn-share" onclick="shareResult()">🔗 Share</button>
+        <button class="btn-report" onclick="reportOutdated()" title="Report outdated data">⚑</button>
+      </div>
+      <p class="disclaimer">Estimates only — verify with the official source before a major purchase.</p>
     </div>
   </div>
 
-</div>
-
-<!-- Sticky bottom bar (shown on results) -->
-<div class="sticky-bar" id="sticky-bar">
-  <div class="sticky-bar-inner">
-    <button class="sticky-share" onclick="shareResult()">&#128279; Share</button>
-  </div>
 </div>
 
 <div class="toast" id="toast"></div>
 
-
 <script src="data.js"></script>
 <script>
-  var sortedCities = [...TAX_RULES].sort((a,b) => a.city.localeCompare(b.city));
-  ['home-city','current-city'].forEach(function(id) {
-    var sel = document.getElementById(id);
-    sortedCities.forEach(function(c) {
-      var o = document.createElement('option');
-      o.value = c.code;
-      o.textContent = c.city + ', ' + c.state + ' (' + c.code + ')';
-      sel.appendChild(o);
+  // ── Autocomplete ─────────────────────────────────────────────────────────
+  function makeAutocomplete(inputId, hiddenId, dropdownId, clearBtnId, onChange) {
+    var input    = document.getElementById(inputId);
+    var hidden   = document.getElementById(hiddenId);
+    var dropdown = document.getElementById(dropdownId);
+    var clearBtn = clearBtnId ? document.getElementById(clearBtnId) : null;
+    var focusIdx = -1;
+
+    function getItems() { return dropdown.querySelectorAll('.ac-item'); }
+
+    function renderDropdown(query) {
+      var matches = searchCities(query);
+      dropdown.innerHTML = '';
+      focusIdx = -1;
+      if (!query.trim()) { dropdown.classList.remove('open'); return; }
+      if (!matches.length) {
+        dropdown.innerHTML = '<div class="ac-empty">No cities match "' + escHtml(query) + '"</div>';
+        dropdown.classList.add('open');
+        return;
+      }
+      matches.slice(0, 8).forEach(function(c) {
+        var div = document.createElement('div');
+        div.className = 'ac-item';
+        div.dataset.code = c.code;
+        div.innerHTML = '<span class="ac-item-left">' + escHtml(c.city) + ', ' + escHtml(c.state) + '</span>' +
+                        '<span class="ac-item-right">' + escHtml(c.code) + '</span>';
+        div.addEventListener('mousedown', function(e) { e.preventDefault(); commitSelection(c); });
+        dropdown.appendChild(div);
+      });
+      dropdown.classList.add('open');
+    }
+
+    function commitSelection(c) {
+      input.value  = c.city + ', ' + c.state + ' (' + c.code + ')';
+      hidden.value = c.code;
+      input.classList.add('has-value');
+      dropdown.classList.remove('open');
+      focusIdx = -1;
+      updateSteps();
+      if (onChange) onChange(c.code);
+    }
+
+    function moveFocus(dir) {
+      var items = getItems();
+      if (!items.length) return;
+      items[focusIdx] && items[focusIdx].classList.remove('focused');
+      focusIdx = Math.max(0, Math.min(items.length - 1, focusIdx + dir));
+      items[focusIdx].classList.add('focused');
+      items[focusIdx].scrollIntoView({ block: 'nearest' });
+    }
+
+    input.addEventListener('input', function() {
+      hidden.value = '';
+      input.classList.remove('has-value');
+      renderDropdown(input.value);
     });
-  });
+
+    input.addEventListener('keydown', function(e) {
+      if (e.key === 'ArrowDown') { e.preventDefault(); moveFocus(1); return; }
+      if (e.key === 'ArrowUp')   { e.preventDefault(); moveFocus(-1); return; }
+      if (e.key === 'Enter' || e.key === 'Tab') {
+        var items = getItems();
+        var target = focusIdx >= 0 && items[focusIdx] ? items[focusIdx] : dropdown.querySelector('.ac-item');
+        if (target) { e.preventDefault(); var c = getCityByCode(target.dataset.code); if (c) commitSelection(c); }
+      }
+      if (e.key === 'Escape') dropdown.classList.remove('open');
+    });
+
+    input.addEventListener('focus', function() {
+      if (input.value && !hidden.value) renderDropdown(input.value);
+    });
+
+    input.addEventListener('blur', function() {
+      setTimeout(function() { dropdown.classList.remove('open'); }, 150);
+    });
+
+    return {
+      setValue: function(code) {
+        var c = getCityByCode(code);
+        if (c) commitSelection(c);
+        else { input.value = ''; hidden.value = ''; input.classList.remove('has-value'); }
+      },
+      getValue: function() { return hidden.value; },
+      clear: function() {
+        input.value = ''; hidden.value = '';
+        input.classList.remove('has-value');
+        dropdown.classList.remove('open');
+        updateSteps(); liveCalculate();
+      }
+    };
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  var acHome    = makeAutocomplete('home-city-input',    'home-city',    'home-city-dropdown',    'home-city-clear',    liveCalculate);
+  var acCurrent = makeAutocomplete('current-city-input', 'current-city', 'current-city-dropdown', 'current-city-clear', liveCalculate);
 
   var upcomingCount = 0;
+  var upcomingACs   = {};
   var lastCalcState = {};
-  var calcTimer = null;
+  var calcTimer     = null;
 
   function liveCalculate() {
     clearTimeout(calcTimer);
-    calcTimer = setTimeout(calculate, 300);
+    calcTimer = setTimeout(calculate, 280);
   }
 
-  // Wire all inputs to live calculate
-  ['home-city','current-city'].forEach(function(id) {
-    document.getElementById(id).addEventListener('change', liveCalculate);
-  });
   document.getElementById('price').addEventListener('input', liveCalculate);
 
-  // Theme
+  // ── Theme ─────────────────────────────────────────────────────────────────
   (function() {
     var saved = localStorage.getItem('tw-theme') || 'dark';
     document.documentElement.setAttribute('data-theme', saved);
-    document.getElementById('theme-btn').textContent = saved === 'dark' ? '\u2600\uFE0F' : '\u263D';
+    document.getElementById('theme-btn').textContent = saved === 'dark' ? '☀️' : '🌙';
   })();
   function toggleTheme() {
-    var cur = document.documentElement.getAttribute('data-theme');
+    var cur  = document.documentElement.getAttribute('data-theme');
     var next = cur === 'dark' ? 'light' : 'dark';
     document.documentElement.setAttribute('data-theme', next);
     localStorage.setItem('tw-theme', next);
-    document.getElementById('theme-btn').textContent = next === 'dark' ? '\u2600\uFE0F' : '\u263D';
+    document.getElementById('theme-btn').textContent = next === 'dark' ? '☀️' : '🌙';
   }
 
-  // Category keywords for auto-suggest
-  var CAT_KEYWORDS = {
-    clothing:    ['clothing','shirt','shoes','pants','dress','jacket','coat','boots','sneakers','apparel'],
-    electronics: ['electronics','laptop','phone','computer','tablet','camera','headphones','tv','watch','gadget'],
-    cosmetics:   ['cosmetics','beauty','perfume','makeup','skincare','lotion','fragrance','cologne','cream'],
-    general:     ['general','merchandise','gift','toy','book','bag','luggage','furniture','home'],
-    alcohol:     ['alcohol','wine','beer','spirits','whiskey','vodka','champagne','liquor','bourbon'],
-    groceries:   ['groceries','grocery','food','supermarket','produce','snacks','packaged','store'],
-    restaurants: ['restaurants','restaurant','food','dining','meal','takeout','prepared','lunch','dinner','breakfast','cafe']
-  };
+  // ── Step indicator ────────────────────────────────────────────────────────
+  function updateSteps() {
+    var hasHome    = !!document.getElementById('home-city').value;
+    var hasCurrent = !!document.getElementById('current-city').value;
+    var hasPrice   = parseFloat(document.getElementById('price').value) > 0;
+    var steps = document.getElementById('ph-steps');
+    if (!steps) return;
+    steps.innerHTML =
+      '<div class="ph-step' + (hasHome ? ' done' : '') + '">' + (hasHome ? '✓' : '○') + ' Home city</div>' +
+      '<div class="ph-step' + (hasCurrent ? ' done' : '') + '">' + (hasCurrent ? '✓' : '○') + ' Current city</div>' +
+      '<div class="ph-step' + (hasPrice ? ' done' : '') + '">' + (hasPrice ? '✓' : '○') + ' Price</div>';
+  }
+
+  // ── Category ──────────────────────────────────────────────────────────────
   function selectCat(btn) {
     document.querySelectorAll('.cat-btn').forEach(function(b) { b.classList.remove('active'); });
     btn.classList.add('active');
     document.getElementById('category').value = btn.getAttribute('data-val');
     liveCalculate();
   }
-  function filterCategory(q) {
-    if (!q.trim()) {
-      document.querySelectorAll('.cat-btn').forEach(function(b) { b.style.display = ''; });
-      return;
-    }
-    var lower = q.toLowerCase();
-    var matched = false;
-    document.querySelectorAll('.cat-btn').forEach(function(btn) {
-      var val = btn.getAttribute('data-val');
-      var keywords = CAT_KEYWORDS[val] || [];
-      var match = keywords.some(function(k) { return k.includes(lower); });
-      btn.style.display = match ? '' : 'none';
-      if (match && !matched) { selectCat(btn); matched = true; }
-    });
-  }
 
-  // Price presets
+  // ── Price presets ─────────────────────────────────────────────────────────
   function setPrice(val) {
     document.getElementById('price').value = val;
-    document.querySelectorAll('.preset-btn').forEach(function(b) {
-      b.classList.toggle('active', parseInt(b.textContent.replace(/[^0-9]/g,'')) === val);
-    });
+    syncPreset();
     if (navigator.vibrate) navigator.vibrate(8);
     liveCalculate();
   }
+  function onPriceInput() { syncPreset(); updateSteps(); liveCalculate(); }
   function syncPreset() {
     var val = parseFloat(document.getElementById('price').value);
     document.querySelectorAll('.preset-btn').forEach(function(b) {
@@ -390,7 +494,7 @@
     });
   }
 
-  // Toast
+  // ── Toast ─────────────────────────────────────────────────────────────────
   function showToast(msg) {
     var t = document.getElementById('toast');
     t.textContent = msg;
@@ -398,144 +502,125 @@
     setTimeout(function() { t.classList.remove('show'); }, 2200);
   }
 
-  // Show/hide — no longer flips pages, just resets form
-  function showForm() {
-    document.getElementById('sticky-bar').style.display = 'none';
-    window.scrollTo(0,0);
-  }
-
-  // Geolocation
+  // ── Geolocation ───────────────────────────────────────────────────────────
   function detectLocation() {
     var btn = document.getElementById('geo-btn');
     if (!navigator.geolocation) { alert('Geolocation not supported.'); return; }
-    btn.disabled = true; btn.textContent = '\u23F3';
+    btn.disabled = true; btn.textContent = '⏳';
     navigator.geolocation.getCurrentPosition(
       function(pos) {
         var code = nearestCity(pos.coords.latitude, pos.coords.longitude);
-        if (code) document.getElementById('current-city').value = code;
-        else alert('Could not match location to a supported city.');
-        btn.disabled = false; btn.textContent = '\uD83D\uDCCD';
+        if (code) acCurrent.setValue(code);
+        else alert('Could not match your location to a supported city.');
+        btn.disabled = false; btn.textContent = '📍';
       },
-      function() { alert('Location access denied.'); btn.disabled = false; btn.textContent = '\uD83D\uDCCD'; },
+      function() { alert('Location access denied.'); btn.disabled = false; btn.textContent = '📍'; },
       { timeout: 8000 }
     );
   }
 
-  // Trip parser
-  function parseTrip() {
-    var raw = document.getElementById('trip-input').value.trim();
-    if (!raw) return;
-    var tokens = raw.toUpperCase().split(/[\s,\u2192>-]+/).filter(function(t) { return t.length >= 3; });
-    var codes = tokens.map(function(t) {
-      var byCode = TAX_RULES.find(function(c) { return c.code === t; });
-      if (byCode) return byCode.code;
-      var byCity = TAX_RULES.find(function(c) { return c.city.toUpperCase().startsWith(t); });
-      return byCity ? byCity.code : null;
-    }).filter(Boolean);
-    if (!codes.length) { alert('No recognized cities. Use codes like LAX, BOS, MCO.'); return; }
-    document.getElementById('current-city').value = codes[0];
-    document.getElementById('upcoming-list').innerHTML = '';
-    upcomingCount = 0;
-    document.getElementById('add-city-btn').style.display = 'block';
-    codes.slice(1,4).forEach(function(c) { addUpcomingCity(c); });
-  }
-
-  // Upcoming rows
+  // ── Upcoming city rows ────────────────────────────────────────────────────
   function addUpcomingCity(preselect) {
     if (upcomingCount >= 3) return;
     upcomingCount++;
-    var id = 'upcoming-' + upcomingCount;
-    var div = document.createElement('div');
-    div.className = 'trip-row'; div.id = 'row-' + id;
-    var opts = sortedCities.map(function(c) {
-      return '<option value="' + c.code + '">' + c.city + ', ' + c.state + ' (' + c.code + ')</option>';
-    }).join('');
-    div.innerHTML = '<div class="select-wrap"><select id="' + id + '" onchange="liveCalculate()"><option value="">' +
-      'Select city\u2026</option>' + opts + '</select></div>' +
-      '<button class="remove-btn" onclick="removeCity(\'row-' + id + '\')">&#215;</button>';
-    document.getElementById('upcoming-list').appendChild(div);
-    if (preselect) document.getElementById(id).value = preselect;
+    var n  = upcomingCount;
+    var id = 'upcoming-' + n;
+    var row = document.createElement('div');
+    row.className = 'upcoming-row'; row.id = 'row-' + id;
+    row.innerHTML =
+      '<div class="ac-wrap" style="flex:1;">' +
+        '<input type="text" class="ac-input" id="' + id + '-input" placeholder="City or airport code…" autocomplete="off" spellcheck="false">' +
+        '<button class="ac-clear" id="' + id + '-clear" onclick="upcomingACs[' + n + '].clear()">✕</button>' +
+        '<input type="hidden" id="' + id + '">' +
+        '<div class="ac-dropdown" id="' + id + '-dropdown"></div>' +
+      '</div>' +
+      '<button class="remove-btn" onclick="removeUpcoming(\'row-' + id + '\',' + n + ')" title="Remove">×</button>';
+    document.getElementById('upcoming-list').appendChild(row);
+    upcomingACs[n] = makeAutocomplete(id + '-input', id, id + '-dropdown', id + '-clear', liveCalculate);
+    if (preselect) upcomingACs[n].setValue(preselect);
     if (upcomingCount >= 3) document.getElementById('add-city-btn').style.display = 'none';
   }
-  function removeCity(rowId) {
+  function removeUpcoming(rowId, slot) {
     document.getElementById(rowId).remove();
+    delete upcomingACs[slot];
     upcomingCount--;
     document.getElementById('add-city-btn').style.display = 'block';
     liveCalculate();
   }
 
-  // Helpers
+  // ── Helpers ───────────────────────────────────────────────────────────────
   function fmt(n) { return n.toLocaleString('en-US',{style:'currency',currency:'USD'}); }
   function fmtPct(r) { return (r*100).toFixed(3).replace(/\.?0+$/,'') + '%'; }
+
   function confidenceLabel(verified) {
-    if (!verified) return { label: 'Source unverified', cls: 'conf-low' };
-    var parts = verified.split('-');
-    var d = new Date(parseInt(parts[0]), parseInt(parts[1])-1, 1);
+    if (!verified || verified.split('-').length < 2) return { label: 'Source unverified', cls: 'conf-low' };
+    var parts  = verified.split('-');
+    var d      = new Date(parseInt(parts[0]), parseInt(parts[1])-1, 1);
     var months = (new Date() - d) / (1000*60*60*24*30);
-    if (months < 12) return { label: 'Last verified ' + verified, cls: 'conf-high' };
+    if (months < 12) return { label: 'Verified ' + verified, cls: 'conf-high' };
     if (months < 24) return { label: 'Verify recommended (' + verified + ')', cls: 'conf-med' };
     return { label: 'Needs re-verification (' + verified + ')', cls: 'conf-low' };
   }
 
-  // Recent comparisons (localStorage)
+  // ── Recent comparisons ────────────────────────────────────────────────────
+  var CAT_LABELS = { clothing:'Clothing', electronics:'Electronics',
+    cosmetics:'Beauty', general:'General', alcohol:'Alcohol',
+    groceries:'Groceries', restaurants:'Dining' };
+
   function saveRecent(state) {
     var recent = JSON.parse(localStorage.getItem('tw-recent') || '[]');
-    var entry = {
-      homeCode: state.homeCode, currentCode: state.currentCode,
+    var entry  = { homeCode: state.homeCode, currentCode: state.currentCode,
       upcomingCodes: state.upcomingCodes, category: state.category,
-      price: state.price, ts: Date.now()
-    };
+      price: state.price, ts: Date.now() };
     recent = recent.filter(function(r) {
       return !(r.homeCode === entry.homeCode && r.currentCode === entry.currentCode &&
                r.category === entry.category && r.price === entry.price);
     });
     recent.unshift(entry);
-    recent = recent.slice(0,3);
-    localStorage.setItem('tw-recent', JSON.stringify(recent));
+    localStorage.setItem('tw-recent', JSON.stringify(recent.slice(0,3)));
     renderRecent();
   }
+
   function renderRecent() {
     var recent = JSON.parse(localStorage.getItem('tw-recent') || '[]');
-    var sec = document.getElementById('recent-section');
+    var sec  = document.getElementById('recent-section');
     var list = document.getElementById('recent-list');
     if (!recent.length) { sec.style.display = 'none'; return; }
     sec.style.display = 'block';
     list.innerHTML = '';
-    var catLabels = { clothing:'Clothing', electronics:'Electronics',
-      cosmetics:'Beauty', general:'General', alcohol:'Alcohol',
-      groceries:'Groceries', restaurants:'Restaurants' };
     recent.forEach(function(r) {
       var home = getCityByCode(r.homeCode);
       var cur  = getCityByCode(r.currentCode);
       if (!home || !cur) return;
-      var cities = [r.currentCode].concat(r.upcomingCodes || []).join(' \u2192 ');
+      var cities = [r.currentCode].concat(r.upcomingCodes || []).join(' → ');
       var div = document.createElement('div');
       div.className = 'recent-item';
       div.innerHTML = '<div><div class="recent-label">' + cities + '</div>' +
-        '<div class="recent-meta">Home: ' + home.city + ' &middot; ' +
-        catLabels[r.category] + ' &middot; ' + fmt(r.price) + '</div></div>' +
-        '<span class="recent-arrow">&#8250;</span>';
+        '<div class="recent-meta">Home: ' + escHtml(home.city) + ' · ' +
+        (CAT_LABELS[r.category] || r.category) + ' · ' + fmt(r.price) + '</div></div>' +
+        '<span class="recent-arrow">›</span>';
       div.onclick = function() { replayRecent(r); };
       list.appendChild(div);
     });
   }
+
   function replayRecent(r) {
-    document.getElementById('home-city').value = r.homeCode;
-    document.getElementById('current-city').value = r.currentCode;
+    acHome.setValue(r.homeCode);
+    acCurrent.setValue(r.currentCode);
     document.getElementById('price').value = r.price;
-    document.getElementById('category').value = r.category;
+    var cat = r.category;
+    document.getElementById('category').value = cat;
     document.querySelectorAll('.cat-btn').forEach(function(b) {
-      b.classList.toggle('active', b.getAttribute('data-val') === r.category);
+      b.classList.toggle('active', b.getAttribute('data-val') === cat);
     });
     document.getElementById('upcoming-list').innerHTML = '';
-    upcomingCount = 0;
+    upcomingCount = 0; upcomingACs = {};
     document.getElementById('add-city-btn').style.display = 'block';
     (r.upcomingCodes || []).forEach(function(c) { addUpcomingCity(c); });
-    syncPreset();
-    liveCalculate();
+    syncPreset(); updateSteps(); liveCalculate();
   }
 
-  // Share result
+  // ── Share ─────────────────────────────────────────────────────────────────
   function shareResult() {
     var s = lastCalcState;
     if (!s.homeCode) { showToast('Run a comparison first.'); return; }
@@ -545,40 +630,35 @@
       cat: s.category, price: s.price
     });
     var url = window.location.origin + window.location.pathname + '?' + params.toString();
-    // Native share sheet (mobile)
     if (navigator.share) {
-      navigator.share({ title: 'TaxWise — ' + s.category + ' in ' + s.currentCode, url: url }).catch(function() {});
+      navigator.share({ title: 'TaxWise', url: url }).catch(function() {});
       return;
     }
-    // Clipboard API (HTTPS desktop)
     if (navigator.clipboard && window.isSecureContext) {
-      navigator.clipboard.writeText(url).then(function() {
-        showToast('\u2705 Link copied!');
-      }).catch(function() { fallbackCopy(url); });
+      navigator.clipboard.writeText(url).then(function() { showToast('✅ Link copied!'); })
+        .catch(function() { fallbackCopy(url); });
       return;
     }
     fallbackCopy(url);
   }
-
   function fallbackCopy(url) {
     var ta = document.createElement('textarea');
     ta.value = url;
     ta.style.cssText = 'position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);' +
       'width:90vw;padding:12px;background:var(--surface);color:var(--text);' +
       'border:1px solid var(--border);border-radius:10px;font-size:13px;z-index:999;';
-    document.body.appendChild(ta);
-    ta.focus(); ta.select();
-    try { document.execCommand('copy'); showToast('\u2705 Link copied!'); }
-    catch(e) { showToast('Copy the link above'); return; }
-    setTimeout(function() { document.body.removeChild(ta); }, 2000);
+    document.body.appendChild(ta); ta.focus(); ta.select();
+    try { document.execCommand('copy'); showToast('✅ Link copied!'); }
+    catch(e) { showToast('Copy the URL above'); return; }
+    setTimeout(function() { document.body.removeChild(ta); }, 2500);
   }
 
-  // Load from URL params on page load
+  // ── URL param restore ─────────────────────────────────────────────────────
   function loadFromParams() {
     var p = new URLSearchParams(window.location.search);
     if (!p.get('home') || !p.get('cur')) return;
-    document.getElementById('home-city').value = p.get('home');
-    document.getElementById('current-city').value = p.get('cur');
+    acHome.setValue(p.get('home'));
+    acCurrent.setValue(p.get('cur'));
     document.getElementById('price').value = p.get('price') || '';
     var cat = p.get('cat') || 'clothing';
     document.getElementById('category').value = cat;
@@ -587,39 +667,27 @@
     });
     var up = p.get('up') ? p.get('up').split(',').filter(Boolean) : [];
     up.forEach(function(c) { addUpcomingCity(c); });
-    syncPreset();
-    liveCalculate();
+    syncPreset(); updateSteps(); liveCalculate();
   }
 
-  // Swipe down to go back
-  var touchStartY = 0;
-  document.getElementById('results').addEventListener('touchstart', function(e) {
-    touchStartY = e.touches[0].clientY;
-  }, { passive: true });
-  document.getElementById('results').addEventListener('touchend', function(e) {
-    var dy = e.changedTouches[0].clientY - touchStartY;
-    if (dy > 80 && window.scrollY === 0) showForm();
-  }, { passive: true });
-
-  // Calculate
+  // ── Calculate ─────────────────────────────────────────────────────────────
   function calculate() {
     var homeCode    = document.getElementById('home-city').value;
     var currentCode = document.getElementById('current-city').value;
     var category    = document.getElementById('category').value;
     var price       = parseFloat(document.getElementById('price').value);
+    updateSteps();
     if (!homeCode || !currentCode || !price || price <= 0) {
       document.getElementById('results-placeholder').style.display = 'block';
       document.getElementById('results-content').style.display = 'none';
-      document.getElementById('sticky-bar').style.display = 'none';
       return;
     }
     var upcomingCodes = [];
-    for (var i = 1; i <= upcomingCount; i++) {
-      var el = document.getElementById('upcoming-' + i);
-      if (el && el.value) upcomingCodes.push(el.value);
+    for (var slot in upcomingACs) {
+      var val = upcomingACs[slot].getValue();
+      if (val) upcomingCodes.push(val);
     }
-    lastCalcState = { homeCode:homeCode, currentCode:currentCode,
-      upcomingCodes:upcomingCodes, category:category, price:price };
+    lastCalcState = { homeCode, currentCode, upcomingCodes, category, price };
     var data = compareTrip(homeCode, currentCode, upcomingCodes, category, price);
     if (!data) return;
     saveRecent(lastCalcState);
@@ -627,38 +695,105 @@
     if (navigator.vibrate) navigator.vibrate(10);
   }
 
-  // Holiday banners
-  function renderHolidayBanners(allCodes, category) {
-    var container = document.getElementById('holiday-banners');
-    container.innerHTML = '';
+  // ── Render ────────────────────────────────────────────────────────────────
+  function renderResults(data, category, price) {
+    var home = data.home, homeTax = data.homeTax, results = data.results;
+    var best = results[0];
+
+    // Holiday banners
+    var hContainer = document.getElementById('holiday-banners');
+    hContainer.innerHTML = '';
     var today = new Date();
-    allCodes.forEach(function(code) {
-      checkHolidays(code, category, today).forEach(function(h) {
-        var div = document.createElement('div');
-        div.className = 'holiday-banner';
-        div.innerHTML = '<strong>&#127881; Tax Holiday Active &mdash; ' + h.label + '</strong>' +
-          h.note + '<br><a class="source-link" href="' + h.source + '" target="_blank">&#128206; Official source</a>';
-        container.appendChild(div);
+    results.forEach(function(r) {
+      checkHolidays(r.code, category, today).forEach(function(h) {
+        var d = document.createElement('div');
+        d.className = 'holiday-banner';
+        d.innerHTML = '<strong>🎉 Tax Holiday — ' + escHtml(h.label) + '</strong>' +
+          escHtml(h.note) + '<br><a class="source-link" href="' + escHtml(h.source) + '" target="_blank" rel="noopener">📄 Official source</a>';
+        hContainer.appendChild(d);
       });
     });
-  }
 
-  // Zero-tax callout
-  function renderZeroTaxCallout(results, category) {
-    var box = document.getElementById('zero-tax-callout');
+    // Zero-tax callout
     var zeros = results.filter(function(r) { return r.rate === 0; });
-    if (!zeros.length) { box.innerHTML = ''; return; }
-    var names = zeros.map(function(r) { return r.city; }).join(' & ');
-    box.innerHTML = '<div class="zero-tax-callout">&#127381; No sales tax on ' +
-      (category === 'clothing' ? 'clothing' : 'this item') + ' in ' + names + '</div>';
+    var zBox = document.getElementById('zero-callout');
+    if (zeros.length) {
+      var names = zeros.map(function(r) { return r.city; }).join(' & ');
+      zBox.innerHTML = '<div class="zero-callout">🎯 No sales tax on ' +
+        (category === 'clothing' ? 'clothing' : 'this item') + ' in ' + escHtml(names) + '</div>';
+    } else { zBox.innerHTML = ''; }
+
+    // Verdict
+    var isMeaningful = best.savings > 0.50;
+    var isHome       = best.savings < 0;
+    var vBox = document.getElementById('verdict-box');
+    if (isHome) {
+      vBox.innerHTML = '<div class="verdict neutral"><div class="verdict-label">Buy at Home</div>' +
+        '<div class="verdict-city">' + escHtml(home.city) + '</div>' +
+        '<div class="verdict-savings">Lowest tax on your trip</div></div>';
+    } else if (!isMeaningful) {
+      vBox.innerHTML = '<div class="verdict neutral"><div class="verdict-label">No Meaningful Difference</div>' +
+        '<div class="verdict-city">' + escHtml(best.city) + '</div>' +
+        '<div class="verdict-savings">Max savings: ' + fmt(Math.max.apply(null, results.map(function(r){return r.savings;}))) + '</div></div>';
+    } else {
+      vBox.innerHTML = '<div class="verdict best"><div class="verdict-label">✓ Buy it in</div>' +
+        '<div class="verdict-city">' + escHtml(best.city) + '</div>' +
+        '<div class="verdict-savings">Save ' + fmt(best.savings) + ' vs. home</div></div>';
+    }
+
+    // City rows
+    var cityList = document.getElementById('city-list');
+    cityList.innerHTML = '';
+
+    function makeRow(city, state, taxInfo, price, isHome, isBest, category, savings, cityCode) {
+      var taxClass  = taxInfo.tax === 0 ? 'zero' : taxInfo.tax < price * 0.05 ? 'low' : '';
+      var badge     = isHome ? '<span class="badge badge-home">Home</span>'
+                    : isBest ? '<span class="badge badge-best">Best</span>' : '';
+      var hols      = cityCode ? checkHolidays(cityCode, category, today) : [];
+      var hBadge    = hols.length ? '<span class="badge badge-holiday">🎉 Holiday</span>' : '';
+      var savLine   = '';
+      if (!isHome && savings !== undefined) {
+        var col = savings > 0 ? 'var(--green)' : 'var(--danger)';
+        var lbl = savings > 0 ? '↓ Save ' : '↑ Pay extra ';
+        savLine = '<div class="result-savings" style="color:' + col + '">' + lbl + fmt(Math.abs(savings)) + ' vs. home</div>';
+      }
+      var conf    = confidenceLabel(taxInfo.verified);
+      var confHtml = '<span class="' + conf.cls + '">' + conf.label + '</span>';
+      var rateHtml = taxInfo.rate > 0 ? 'Rate: ' + fmtPct(taxInfo.rate) + ' · ' + confHtml : confHtml;
+      var noteHtml = taxInfo.note ? '<div>' + escHtml(taxInfo.note) + '</div>' : '';
+      var srcHtml  = taxInfo.source
+        ? '<a class="source-link" href="' + escHtml(taxInfo.source) + '" target="_blank" rel="noopener">📄 Source</a>'
+        : '';
+      return '<div class="result-header"><span class="result-name">' + escHtml(city) + ', ' + escHtml(state) + badge + hBadge + '</span>' +
+        '<span class="result-tax ' + taxClass + '">' + fmt(taxInfo.tax) + '</span></div>' +
+        savLine + '<div class="result-detail"><div>' + rateHtml + '</div>' + noteHtml + srcHtml + '</div>';
+    }
+
+    var homeDiv = document.createElement('div');
+    homeDiv.className = 'result-row home-row';
+    homeDiv.innerHTML = makeRow(home.city, home.state, homeTax, price, true, false, category, undefined, home.code);
+    cityList.appendChild(homeDiv);
+
+    results.forEach(function(r, i) {
+      var div = document.createElement('div');
+      div.className = 'result-row' + (i === 0 && isMeaningful ? ' winner' : '');
+      div.innerHTML = makeRow(r.city, r.state,
+        { tax: r.tax, rate: r.rate, note: r.note, source: r.source, verified: r.verified },
+        price, false, i === 0 && isMeaningful, category, r.savings, r.code);
+      cityList.appendChild(div);
+    });
+
+    document.getElementById('results-placeholder').style.display = 'none';
+    document.getElementById('results-content').style.display = 'block';
+    window.scrollTo({ top: document.getElementById('results').offsetTop - 12, behavior: 'smooth' });
   }
 
-  // Report outdated
+  // ── Report outdated ───────────────────────────────────────────────────────
   function reportOutdated() {
     var s = lastCalcState;
-    var cities = [s.currentCode].concat(s.upcomingCodes || []).filter(Boolean).join(', ');
+    var cities  = [s.currentCode].concat(s.upcomingCodes || []).filter(Boolean).join(', ');
     var subject = encodeURIComponent('TaxWise: Outdated rule report');
-    var body = encodeURIComponent('Hi,\n\nI think a tax rule may be outdated.\n\n' +
+    var body    = encodeURIComponent('Hi,\n\nI think a tax rule may be outdated.\n\n' +
       'Home: ' + (s.homeCode||'') + '\nTrip: ' + cities +
       '\nCategory: ' + (s.category||'') + '\nPrice: $' + (s.price||'') +
       '\n\nWhat seems wrong:\n[describe here]\n\nSource:\n[URL]');
@@ -668,76 +803,8 @@
     document.body.appendChild(a); a.click(); document.body.removeChild(a);
   }
 
-  // Render results
-  function renderResults(data, category, price) {
-    var home = data.home, homeTax = data.homeTax, results = data.results;
-    var best = results[0];
-    renderHolidayBanners(results.map(function(r) { return r.code; }), category);
-    renderZeroTaxCallout(results, category);
-
-    var isMeaningful = best.savings > 0.50;
-    var isHome = best.savings < 0;
-    var verdictBox = document.getElementById('verdict-box');
-
-    if (isHome) {
-      verdictBox.innerHTML = '<div class="verdict neutral"><div class="verdict-label">Buy at Home</div>' +
-        '<div class="verdict-city">' + home.city + '</div>' +
-        '<div class="verdict-savings" style="color:var(--yellow)">Home has the lowest tax on this trip</div></div>';
-    } else if (!isMeaningful) {
-      var maxSav = Math.max.apply(null, results.map(function(r) { return r.savings; }));
-      verdictBox.innerHTML = '<div class="verdict neutral"><div class="verdict-label">No Meaningful Difference</div>' +
-        '<div class="verdict-city">' + best.city + '</div>' +
-        '<div class="verdict-savings" style="color:var(--yellow)">Max savings: ' + fmt(maxSav) + '</div></div>';
-    } else {
-      verdictBox.innerHTML = '<div class="verdict best"><div class="verdict-label">&#10003; Buy it in</div>' +
-        '<div class="verdict-city">' + best.city + '</div>' +
-        '<div class="verdict-savings">Estimated savings: ' + fmt(best.savings) + ' vs. home</div></div>';
-    }
-
-    var cityList = document.getElementById('city-list');
-    cityList.innerHTML = '';
-    var homeDiv = document.createElement('div');
-    homeDiv.className = 'home-row';
-    homeDiv.innerHTML = buildCityRow(home.city, home.state, homeTax, price, true, false, category, undefined, home.code);
-    cityList.appendChild(homeDiv);
-    results.forEach(function(r, i) {
-      var div = document.createElement('div');
-      div.className = 'city-row' + (i===0 && isMeaningful ? ' winner' : '');
-      div.innerHTML = buildCityRow(r.city, r.state,
-        {tax:r.tax, rate:r.rate, note:r.note, source:r.source, verified:r.verified},
-        price, false, i===0 && isMeaningful, category, r.savings, r.code);
-      cityList.appendChild(div);
-    });
-
-    document.getElementById('results-placeholder').style.display = 'none';
-    document.getElementById('results-content').style.display = 'block';
-    document.getElementById('sticky-bar').style.display = 'block';
-    window.scrollTo(0,0);
-  }
-
-  function buildCityRow(city, state, taxInfo, price, isHome, isBest, category, savings, cityCode) {
-    var taxClass = taxInfo.tax === 0 ? 'zero' : taxInfo.tax < price*0.05 ? 'low' : '';
-    var badge = isHome ? '<span class="badge badge-home">Home</span>'
-      : isBest ? '<span class="badge badge-best">Best</span>' : '';
-    var holidays = cityCode ? checkHolidays(cityCode, category, new Date()) : [];
-    var hBadge = holidays.length ? '<span class="badge badge-holiday">&#127881; Holiday</span>' : '';
-    var savingsLine = '';
-    if (!isHome && savings !== undefined) {
-      var col = savings > 0 ? 'var(--green)' : 'var(--danger)';
-      var arr = savings > 0 ? '\u2193 Save ' : '\u2191 Pay extra ';
-      savingsLine = '<div style="font-size:12px;color:' + col + ';margin-top:4px;">' + arr + fmt(Math.abs(savings)) + ' vs. home</div>';
-    }
-    var conf = confidenceLabel(taxInfo.verified);
-    var confHtml = '<span class="' + conf.cls + '">' + conf.label + '</span>';
-    var rateHtml  = taxInfo.rate > 0 ? '<div>Effective rate: ' + fmtPct(taxInfo.rate) + ' &middot; ' + confHtml + '</div>' : '<div>' + confHtml + '</div>';
-    var noteHtml  = taxInfo.note ? '<div>' + taxInfo.note + '</div>' : '';
-    var srcHtml   = taxInfo.source ? '<a class="source-link" href="' + taxInfo.source + '" target="_blank">&#128206; Official source</a>' : '';
-    return '<div class="city-row-header"><span class="city-name">' + city + ', ' + state + badge + hBadge + '</span>' +
-      '<span class="city-tax ' + taxClass + '">' + fmt(taxInfo.tax) + '</span></div>' +
-      savingsLine + '<div class="city-detail">' + rateHtml + noteHtml + srcHtml + '</div>';
-  }
-
-  // Init
+  // ── Init ──────────────────────────────────────────────────────────────────
+  updateSteps();
   renderRecent();
   loadFromParams();
 </script>
